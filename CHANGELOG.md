@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Improved Doxter field performance by parsing Markdown only when rendered and caching repeated output. ([#51](https://github.com/verbb/doxter/issues/51))
+- Improved typography rendering performance by reusing the parser's internal caches. ([#51](https://github.com/verbb/doxter/issues/51))
+
 ## 5.0.8 - 2026-10-17
 
 ### Fixed
