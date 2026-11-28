@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 5.0.9 - 2026-11-29
 
 ### Changed
 - Improved Doxter field performance by parsing Markdown only when rendered and caching repeated output. ([#51](https://github.com/verbb/doxter/issues/51))
