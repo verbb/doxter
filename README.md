@@ -1,7 +1,7 @@
 <p align="center"><img src="https://assets.verbb.io/plugins/doxter/doxter-icon.svg" width="100" height="100" alt="Doxter icon"></p>
 <h1 align="center">Doxter for Craft CMS</h1>
 
-Doxter is a Craft CMS plugin that combines a focused Markdown field with a capable parser for Craft templates. Authors get a live editing experience while developers keep dependable, extensible control over how Markdown becomes HTML.
+Doxter is a Craft CMS plugin that combines a focused Markdown field with a capable parser for Craft templates. Authors get a Markdown editor with a formatting toolbar while developers keep dependable, extensible control over how Markdown becomes HTML.
 
 Give authors a dedicated field for GitHub-flavoured Markdown with Live Preview support. Linkable headings, fenced code blocks, reference tags, typography helpers, and emoji cover the content patterns commonly needed for long-form publishing.
 

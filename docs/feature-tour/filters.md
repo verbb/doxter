@@ -1,9 +1,7 @@
 # Filters
 Use Doxter’s filters when your Markdown comes from a string or a plain text field.
 
-When you install Doxter, you get two filters that you get to use without need to create a field to store your content first.
-
-You can use these two filters (`doxter` and `doxterTypography`) on any variable or string in your templates.
+Doxter provides three filters that work without a Doxter field. Use `doxter` and `doxterTypography` on any variable or string in your templates, and `doxterFile` to render a Markdown file from your templates folder. Each one is also available as a function with the same name, such as `doxter(source, options)`.
 
 ## Parsing Filter `doxter`
 Doxter provides a filter that you can use to parse markdown in plain text fields or any other string that contains valid markdown, regardless of where it comes from.
@@ -75,3 +73,32 @@ The typography filter follows the same HTML purification policy as the main `dox
 ```
 
 Use the `doxter` filter when you also need Markdown structure such as headings and lists.
+
+## Markdown File Filter `doxterFile`
+
+Use `doxterFile` when Markdown content lives in a file in your project rather than in a field, such as a short policy page kept under version control. Doxter reads files from a `_doxter` folder inside your site's `templates` folder.
+
+For example, create `templates/_doxter/studio-hours.md` with some YAML front matter at the top:
+
+```markdown
+---
+title: Studio Hours
+summary: When the studio is open to visitors.
+---
+Our studio is open on **Saturday mornings**.
+```
+
+Then pass the file's name, without the `.md` extension, to `doxterFile` in a Twig template:
+
+```twig
+{% set page = doxterFile('studio-hours') %}
+
+{% if page %}
+    <h1>{{ page.title }}</h1>
+    {{ page.body }}
+{% endif %}
+```
+
+`doxterFile` returns each front matter value by its key, along with a `body` key that holds the parsed HTML. The page shows the title from the front matter and the rendered paragraph. You can also write it as a filter, as in `'studio-hours' | doxterFile`, and pass [parsing options](docs:feature-tour/parsing-options) as the second argument, as in `doxterFile('studio-hours', { addHeaderAnchors: false })`.
+
+Use a path such as `guides/setup` to read a file in a subfolder of `_doxter`. When the file doesn't exist, or the path points outside the `_doxter` folder, `doxterFile` returns `null`, so the example above outputs nothing.

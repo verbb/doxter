@@ -1,5 +1,5 @@
 <!-- feature-intro -->
-Doxter combines a focused Markdown field with a capable parser for Craft templates. Authors get a live editing experience while developers keep dependable, extensible control over how Markdown becomes HTML.
+Doxter combines a focused Markdown field with a capable parser for Craft templates. Authors get a Markdown editor with a formatting toolbar while developers keep dependable, extensible control over how Markdown becomes HTML.
 <!-- feature-intro-end -->
 
 <!-- feature-section media-size="medium" -->

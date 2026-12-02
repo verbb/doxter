@@ -33,7 +33,8 @@ For example, a full article might need linkable headings, while a short preview 
 | `purifierConfig` | `array` | `['Attr.EnableID' => true]` | Configuration passed to Craft’s HTML purifier.
 | `addHeaderAnchors` | `boolean` | `true` | Whether to parse headers and add anchors for direct linking.
 | `addHeaderAnchorsTo` | `array` | `[h1, h2, h3]` | Which headers to add anchors to if header parsing is enabled.
-| `addTypographyStyles` | `bool` | `false` | Whether [Typography Styles](docs:feature-tour/typography) should be applied.
-| `startingHeaderLevel` | `string` | `h1` | Which tag should be use for the initial header.
+| `addTypographyStyles` | `boolean` | `true` | Whether [Typography Styles](docs:feature-tour/typography) should be applied.
+| `addTypographyHyphenation` | `boolean` | `true` | Whether typography processing also adds hyphenation, using the current site language. Only applies when `addTypographyStyles` is enabled.
+| `startingHeaderLevel` | `int` | `1` | The heading level, from `1` to `6`, that a top-level Markdown heading becomes. Lower headings shift by the same amount, so `2` turns `#` into `h2` and `##` into `h3`. Only applies when `addHeaderAnchors` is enabled.
 | `parseReferenceTags` | `boolean` | `true` | Whether [Reference Tags](docs:feature-tour/reference-tags) should be parsed.
 | `parseShortcodes` | `boolean` | `true` | Whether Doxter supported shortcodes should be parsed.

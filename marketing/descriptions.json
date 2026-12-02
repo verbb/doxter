@@ -1,4 +1,4 @@
 {
-    "marketplace": "Markdown editing with live preview and an extensible parser.",
-    "repository": "A Craft CMS Markdown field and parser with live preview and extensible rendering."
+    "marketplace": "Markdown editing that works in Live Preview, with an extensible parser.",
+    "repository": "A Craft CMS Markdown field that works in Live Preview, with an extensible parser."
 }

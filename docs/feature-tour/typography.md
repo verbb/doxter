@@ -10,7 +10,7 @@ Here are a few of the styles that Doxter applies to your content:
 - Replace existing spaces with non-break where appropriate
 
 ## Usage
-To apply typography styles, make sure to enable `addTypographyStyles` from plugin settings page. That will tell Doxter to apply typography styles to all your content inside Doxter fields, when rendered.
+Doxter applies typography styles to Doxter fields and the `doxter` filter by default, through the **Enable Typography Styles?** plugin setting or the `addTypographyStyles` [parsing option](docs:feature-tour/parsing-options). Typography processing also adds hyphenation unless you set `addTypographyHyphenation` to `false`.
 
 Alternatively, see the following section on **filters**
 
@@ -19,7 +19,7 @@ If the content you want to convert is not stored in a Doxter field, you can use 
 
 ```twig
 {% set markdownString = "# Better typography out of the box" %}
-{{ markdownString | doxter( { addTypographyStyles: true ) }}
+{{ markdownString | doxter({ addTypographyStyles: true }) }}
 
 {% set plainText = "I'm in love with typography. --Selvin Ortiz" %}
 {{ plainText | doxterTypography() }}
