@@ -46,5 +46,8 @@
         "handle": "doxter",
         "changelogUrl": "https://raw.githubusercontent.com/verbb/doxter/craft-5/CHANGELOG.md",
         "class": "verbb\\doxter\\Doxter"
+    },
+    "config": {
+        "sort-packages": true
     }
 }
