@@ -1,3 +1,6 @@
+> [!NOTE]
+> Doxter won't be available for Craft 6, which has a [Markdown field](https://github.com/craftcms/cms/pull/18960) built in, but it will continue to be supported on Craft 5.
+
 <p align="center"><img src="https://assets.verbb.io/plugins/doxter/doxter-icon.svg" width="100" height="100" alt="Doxter icon"></p>
 <h1 align="center">Doxter for Craft CMS</h1>
 
