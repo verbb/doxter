@@ -16,6 +16,7 @@ class Typography extends BaseParser
     protected static ?BaseParserInterface $_instance = null;
 
     private ?PHP_Typography $_typographer = null;
+    private ?array $_hyphenationLanguages = null;
 
 
     // Public Methods
@@ -25,13 +26,45 @@ class Typography extends BaseParser
     {
         $source = SmartyPantsTypographer::defaultTransform($source);
 
+        $this->_typographer ??= new PHP_Typography();
+
+        $source = $this->_typographer->process($source, $this->_getSettings($options));
+
+        return $source;
+    }
+
+
+    // Private Methods
+    // =========================================================================
+
+    private function _getSettings(array $options): Settings
+    {
         $settings = new Settings();
 
         $settings->set_hyphenation($options['addTypographyHyphenation'] ?? true);
-        $settings->set_hyphenation_language(Craft::$app->language);
+        $settings->set_hyphenation_language($this->_getHyphenationLanguage(Craft::$app->language));
 
-        $this->_typographer ??= new PHP_Typography();
+        return $settings;
+    }
 
-        return $this->_typographer->process($source, $settings);
+    private function _getHyphenationLanguage(string $language): string
+    {
+        if (!str_contains($language, '-')) {
+            return $language;
+        }
+
+        // Fetching the available languages reads every pattern file, so only do it once
+        $this->_hyphenationLanguages ??= PHP_Typography::get_hyphenation_languages();
+
+        // Most patterns are only available for part of the code, such as `de` for `de-DE`, or `sr-Cyrl` for `sr-Cyrl-RS`
+        for ($parts = explode('-', $language); $parts; array_pop($parts)) {
+            $candidate = implode('-', $parts);
+
+            if (isset($this->_hyphenationLanguages[$candidate])) {
+                return $candidate;
+            }
+        }
+
+        return $language;
     }
 }
