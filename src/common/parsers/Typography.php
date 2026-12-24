@@ -30,6 +30,9 @@ class Typography extends BaseParser
 
         $source = $this->_typographer->process($source, $this->_getSettings($options));
 
+        // Safari can't draw an emoji such as 1️⃣ when its digit is in a `<span>` of its own
+        $source = preg_replace('/<span class="numbers">(\d+)<\/span>(?=\x{FE0F}?\x{20E3})/u', '$1', $source) ?? $source;
+
         return $this->_cleanAddresses($source);
     }
 
