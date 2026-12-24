@@ -51,7 +51,8 @@ class CodeBlock extends BaseParser
             return $source;
         }
 
-        $pattern = '/<pre>(.?)<code class\="([a-z\-\_]+)">(.*?)<\/code>(.?)<\/pre>/ism';
+        $pattern = '/<pre>(.?)<code class\="([^"\s]+)">(.*?)<\/code>(.?)<\/pre>/ism';
+
         return preg_replace_callback($pattern, [$this, 'handleBlockMatch'], $source);
     }
 
