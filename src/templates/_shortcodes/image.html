@@ -6,12 +6,9 @@
 {%- set image %}<img src="{{ src }}" alt="{{ alt }}" class="{{ class }}" />{% endset -%}
 
 {%- if wrapper -%}
-    {% apply spaceless %}
-        <{{ wrapper }}>
-            {{ image }}
-            {{ shortcode.content }}
-        </{{ wrapper }}>
-    {% endapply %}
-{% else %}
+    {#- Keep this on one line, as Markdown would treat an indented caption as a code block -#}
+    {%- set caption = shortcode.content|trim -%}
+    <{{ wrapper }}>{{ image }}{% if caption != '' and wrapper == 'figure' %}<figcaption>{{ caption }}</figcaption>{% else %}{{ caption }}{% endif %}</{{ wrapper }}>
+{%- else %}
     {{- image -}}
 {% endif %}
