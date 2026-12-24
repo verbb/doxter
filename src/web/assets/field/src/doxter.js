@@ -296,15 +296,29 @@ Doxter.prototype.setNativeSpellcheck = function () {
     }
 };
 
+/**
+ * Sets the sticky toolbar's offset for this field only, as a page can have many
+ *
+ * @param {String} container The selector for the scrolling area the field needs to be in
+ * @param {Number} offset
+ */
+Doxter.prototype.setToolbarOffset = function (container, offset) {
+    const $doxter = this.config.element.closest(`${container} .doxter`);
+    const $toolbar = $doxter ? $doxter.querySelector('.editor-toolbar') : null;
+
+    // There's no toolbar when it's been disabled for the field
+    if ($toolbar) {
+        $toolbar.style.top = `${$doxter.scrollTop + offset}px`;
+    }
+};
+
 Doxter.prototype.updateFixedToolbar = function () {
     // console.log('updateFixedToolbar')
     let $header = document.querySelector('body.fixed-header #header');
 
     if ($header) {
-        let headerBuffer = $header.offsetHeight;
-
-        const $doxter = document.querySelector('.doxter');
-        $doxter.querySelector('.editor-toolbar').style.top = `${$doxter.scrollTop + headerBuffer}px`;
+        // Fields in slideouts and previews aren't covered by the header
+        this.setToolbarOffset('#main', $header.offsetHeight);
     }
 };
 
@@ -315,8 +329,7 @@ Doxter.prototype.updateFixedToolbarLivePreview = function () {
     if ($header) {
         let headerBuffer = $header.offsetHeight - parseFloat(window.getComputedStyle(document.querySelector('.lp-editor-container .lp-editor'), null).getPropertyValue('padding-top'));
 
-        const $doxter = document.querySelector('.lp-editor .doxter');
-        $doxter.querySelector('.editor-toolbar').style.top = `${$doxter.scrollTop + headerBuffer}px`;
+        this.setToolbarOffset('.lp-editor', headerBuffer);
     }
 };
 
