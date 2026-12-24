@@ -366,6 +366,22 @@ Doxter.prototype.render = function () {
         self.editor.codemirror.refresh();
     });
 
+    // The editor can't draw its content while hidden, such as in a collapsed Matrix block, so refresh it once it's shown
+    var wrapper = this.editor.codemirror.getWrapperElement();
+    var wasHidden = !wrapper.offsetWidth;
+
+    new ResizeObserver(function () {
+        var isHidden = !wrapper.offsetWidth;
+
+        if (wasHidden && !isHidden) {
+            window.requestAnimationFrame(function () {
+                self.editor.codemirror.refresh();
+            });
+        }
+
+        wasHidden = isHidden;
+    }).observe(wrapper);
+
     window.addEventListener('scroll', function () {
         self.updateFixedToolbar();
     });
