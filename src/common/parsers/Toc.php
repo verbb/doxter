@@ -34,6 +34,9 @@ class Toc extends BaseParser
     {
         $tocs = [];
 
+        // libxml doesn't know that `<wbr>` has no closing tag, and would put the rest of the heading inside it
+        $source = preg_replace('/<wbr\b[^>]*>/i', '', $source) ?? $source;
+
         if (trim($source) === '') {
             return $tocs;
         }

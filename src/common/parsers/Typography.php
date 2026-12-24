@@ -30,7 +30,7 @@ class Typography extends BaseParser
 
         $source = $this->_typographer->process($source, $this->_getSettings($options));
 
-        return $source;
+        return $this->_cleanAddresses($source);
     }
 
 
@@ -71,5 +71,25 @@ class Typography extends BaseParser
         }
 
         return $language;
+    }
+
+    /**
+     * Makes sure that email and web addresses are the same as they were typed when they're copied from the page.
+     */
+    private function _cleanAddresses(string $html): string
+    {
+        // Some of their hyphens have been swapped for dashes and non-breaking hyphens
+        $html = preg_replace_callback('/(?:[^\s<>\p{Han}\p{Hiragana}\p{Katakana}\x{3001}-\x{303F}\x{FF01}-\x{FF65}]++|<\/?span[^>]*+>|\x{2009}–\x{2009})++/u', static function(array $match): string {
+            if (!preg_match('/@|:\/\/|www|\.\x{200B}?[a-z]{2,}\x{200B}?\//u', $match[0])) {
+                return $match[0];
+            }
+
+            // Only dashes between digits come from the library, so leave the ones an author typed
+            return preg_replace('/\x{2011}|(?<=\d|\d<\/span>)\x{2009}–\x{2009}(?=(?:<span[^>]*>)?\d)/u', '-', $match[0]) ?? $match[0];
+        }, $html) ?? $html;
+
+        // Zero-width spaces let them wrap, but are copied too. Other tags are skipped, as attributes can't contain one.
+        // The purifier drops text after a few hundred `<wbr>` that aren't self-closed.
+        return preg_replace('/<(?!wbr>)(?:[^>"]|"[^"]*")*+>(*SKIP)(*FAIL)|<wbr>|\x{200B}/u', '<wbr />', $html) ?? $html;
     }
 }

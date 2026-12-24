@@ -14,7 +14,7 @@
 - Fixed the **Container Snippet** setting not applying to code blocks for languages with numbers or symbols in their name, such as `c++` or `html5`.
 - Fixed the Rainbow JS code block snippet not providing a language that Rainbow recognises. Select it again if you’re using the old one.
 - Fixed typography styles adding accents to words, such as `ne` becoming `né` in French. Words typed without accents, such as `cafe`, now stay as they’re typed.
-- Fixed table of contents text including invisible hyphenation and line-break characters.
+- Fixed typography styles adding invisible characters to table of contents text, and to email and web addresses copied from the page. Hyphens in those addresses are also kept.
 - Fixed typography styles removing the space after a word ending in a slash or underscore, and after an image at the start of a paragraph, list item, heading or table cell.
 - Fixed typography hyphenation not working for languages with a region, such as `de-DE`.
 - Fixed `doxterTypography` ignoring the `addTypographyHyphenation` option and setting, and throwing an error on an empty field.
