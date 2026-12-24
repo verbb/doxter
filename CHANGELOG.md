@@ -8,6 +8,7 @@
 - Fixed the **Container Snippet** setting not applying to code blocks for languages with numbers or symbols in their name, such as `c++` or `html5`.
 - Fixed the Rainbow JS code block snippet not providing a language that Rainbow recognises. Select it again if you’re using the old one.
 - Fixed table of contents text including invisible hyphenation and line-break characters.
+- Fixed `doxterTypography` ignoring the `addTypographyHyphenation` option and setting.
 - Fixed Markdown links and images being replaced by a shortcode when their text started with its name.
 - Fixed shortcodes not rendering inside square brackets that started with a lowercase word, or when their name contained numbers, hyphens, underscores or uppercase letters, or was shorter than three characters.
 - Fixed Markdown links around a shortcode not rendering.

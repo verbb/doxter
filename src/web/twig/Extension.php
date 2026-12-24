@@ -80,7 +80,9 @@ class Extension extends AbstractExtension
      */
     public function doxterTypography(string $source = '', array $options = []): Markup
     {
-        $source = Doxter::$plugin->getService()->parseTypography($source);
+        $addTypographyHyphenation = $options['addTypographyHyphenation'] ?? Doxter::$plugin->getSettings()->addTypographyHyphenation;
+
+        $source = Doxter::$plugin->getService()->parseTypography($source, compact('addTypographyHyphenation'));
         $source = Doxter::$plugin->getService()->purifyHtml($source, $options);
 
         return Template::raw($source);
