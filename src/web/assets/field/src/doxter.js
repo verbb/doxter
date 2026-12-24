@@ -272,8 +272,9 @@ Doxter.prototype.configure = function (settings) {
         autoDownloadFontAwesome: false,
         spellChecker: false,
         nativeSpellcheck: !!settings.enableSpellChecker,
-        // Preview controls are intentionally unavailable, so remove SimpleMDE's hidden keyboard entry points too.
+        // Preview and fullscreen controls are intentionally unavailable, so remove SimpleMDE's hidden keyboard entry points too.
         shortcuts: {
+            toggleFullScreen: null,
             togglePreview: null,
             toggleSideBySide: null,
         },
