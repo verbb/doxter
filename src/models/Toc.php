@@ -2,14 +2,20 @@
 namespace verbb\doxter\models;
 
 use craft\base\Model;
+use craft\web\twig\AllowedInSandbox;
 
 class Toc extends Model
 {
     // Properties
     // =========================================================================
 
+    #[AllowedInSandbox]
     public ?string $id = null;
+
+    #[AllowedInSandbox]
     public ?string $text = null;
+
+    #[AllowedInSandbox]
     public ?int $level = null;
 
     private ?string $_hash = null;
@@ -22,6 +28,7 @@ class Toc extends Model
     /**
      * @return string
      */
+    #[AllowedInSandbox]
     public function getHash(): string
     {
         if ($this->_hash === null) {
@@ -34,6 +41,7 @@ class Toc extends Model
     /**
      * @return string
      */
+    #[AllowedInSandbox]
     public function getUid(): string
     {
         if ($this->_uid === null) {

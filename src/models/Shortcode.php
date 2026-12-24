@@ -4,14 +4,20 @@ namespace verbb\doxter\models;
 use verbb\doxter\common\parsers\Shortcode as ShortcodeParser;
 
 use craft\base\Model;
+use craft\web\twig\AllowedInSandbox;
 
 class Shortcode extends Model
 {
     // Properties
     // =========================================================================
 
+    #[AllowedInSandbox]
     public string $name = '';
+
+    #[AllowedInSandbox]
     public array $params = [];
+
+    #[AllowedInSandbox]
     public string $content = '';
 
 
@@ -39,6 +45,7 @@ class Shortcode extends Model
      *
      * @return null|mixed
      */
+    #[AllowedInSandbox]
     public function getParam(string $name, mixed $default = null): mixed
     {
         return $this->params[$name] ?? $default;
@@ -47,6 +54,7 @@ class Shortcode extends Model
     /**
      * @return mixed|string
      */
+    #[AllowedInSandbox]
     public function parseContent(): mixed
     {
         if ($this->content === '') {
