@@ -5,7 +5,10 @@ use verbb\doxter\Doxter;
 
 use Craft;
 
+use ArrayObject;
+use stdClass;
 use Throwable;
+use WeakMap;
 
 use Twig\Markup;
 
@@ -16,7 +19,9 @@ class DoxterData extends Markup
 
     protected ?string $raw = null;
 
-    private array $_htmlCache = [];
+    private static ?WeakMap $_renders = null;
+
+    private ?stdClass $_key = null;
 
 
     // Public Methods
@@ -26,8 +31,17 @@ class DoxterData extends Markup
     {
         $this->raw = $raw;
 
+        // Elements give templates a clone of the field value on every read, and clones share this key
+        $this->_key = new stdClass();
+
         // Twig's parent stores eager content privately, so implicit consumers are overridden below.
         parent::__construct('', Craft::$app->charset);
+    }
+
+    public function __unserialize(array $data): void
+    {
+        // Values stored by an earlier version have their rendered HTML instead of a key
+        $this->__construct($data["\0*\0raw"] ?? null);
     }
 
     public function __toString(): string
@@ -93,28 +107,30 @@ class DoxterData extends Markup
     protected function parse(array $options = []): Markup
     {
         $templateMode = Craft::$app->getView()->getTemplateMode();
+        $language = Craft::$app->language;
+
+        // Rendered HTML is kept outside the value, so that two values with the same content are equal
+        self::$_renders ??= new WeakMap();
+        $renders = self::$_renders[$this->_key] ??= new ArrayObject();
 
         // Template mode is part of the identity so site-rendered shortcodes never leak into CP output.
-        foreach ($this->_htmlCache as $cached) {
-            if ($cached['templateMode'] === $templateMode && $cached['options'] === $options) {
-                return $cached['html'];
+        foreach ($renders as $render) {
+            if ($render->templateMode === $templateMode && $render->language === $language && $render->options === $options) {
+                return $render->html;
             }
         }
 
         // Publish a neutral value before invoking extensible parsing so the same value cannot re-enter uncached.
         $html = new Markup('', Craft::$app->charset);
-        $this->_htmlCache[] = compact('templateMode', 'options', 'html');
-        $cacheIndex = array_key_last($this->_htmlCache);
+        $render = (object)compact('templateMode', 'language', 'options', 'html');
+        $renders->append($render);
 
         try {
-            $html = Doxter::$plugin->getService()->parse($this->raw, $options);
-            $this->_htmlCache[$cacheIndex]['html'] = $html;
+            return $render->html = Doxter::$plugin->getService()->parse($this->raw, $options);
         } catch (Throwable $e) {
-            unset($this->_htmlCache[$cacheIndex]);
+            $renders->exchangeArray(array_filter($renders->getArrayCopy(), static fn(object $item): bool => $item !== $render));
 
             throw $e;
         }
-
-        return $html;
     }
 }

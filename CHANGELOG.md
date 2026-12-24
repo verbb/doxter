@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- Improved the performance of templates that use a Doxter field more than once, by rendering its content only once.
+
 ### Fixed
 - Fixed Doxter content of `0` not being output.
 - Fixed hexadecimal character references typed into Doxter fields being converted to characters.
