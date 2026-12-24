@@ -275,7 +275,8 @@ class Shortcode extends BaseParser
         $names = array_map(static fn(string $name): string => preg_quote($name, '/'), $names);
 
         // `[name text](` is a Markdown link or image, unless the shortcode is closed before another one with that name opens
-        return '\\[(\\[?)(' . (implode('|', $names) ?: '(?!)') . ')(?![\\w-])([^\\]\\/]*(?:\\/(?!\\])[^\\]\\/]*)*?)(?:(\\/)\\]|\\](?!\\([^\\[]*+(?:\\[(?!\\/?\\2(?![\\w-]))[^\\[]*+)*+(?:\\[\\2|\\z))(?:([^\\[]*+(?:\\[(?!\\/\\2\\])[^\\[]*+)*+)\\[\\/\\2\\])?)(\\]?)';
+        // `[name link=/path/]text[/name]` has content, so the slash is part of the value. Without the closing tag, it closes the shortcode.
+        return '\\[(\\[?)(' . (implode('|', $names) ?: '(?!)') . ')(?![\\w-])((?=(?>[^\\]]*=)\\s*[^\\s"\'\\]]*\\/\\][^\\[]*+(?:\\[(?!\\/?\\2(?![\\w-]))[^\\[]*+)*+\\[\\/\\2\\])[^\\]]++|[^\\]\\/]*(?:\\/(?!\\])[^\\]\\/]*)*?)(?:(\\/)\\]|\\](?!\\([^\\[]*+(?:\\[(?!\\/?\\2(?![\\w-]))[^\\[]*+)*+(?:\\[\\2|\\z))(?:([^\\[]*+(?:\\[(?!\\/\\2\\])[^\\[]*+)*+)\\[\\/\\2\\])?)(\\]?)';
     }
 
     /**
