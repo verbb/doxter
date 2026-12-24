@@ -58,6 +58,11 @@ class Doxter extends Field
             unset($config['toolbarSettings']);
         }
 
+        // A blank or invalid tab size is cast to `0`, so use the default that the field settings show for it
+        if (array_key_exists('tabSize', $config) && (int)$config['tabSize'] < 1) {
+            unset($config['tabSize']);
+        }
+
         // Normalise older field settings - stored as `[bold => 1, italic => '']` not `[bold]`.
         // Re-saving the field will kick it into gear, but provide a nice transition
         if (array_key_exists('enabledToolbarIconNames', $config)) {
