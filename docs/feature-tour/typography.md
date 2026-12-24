@@ -9,6 +9,8 @@ Here are a few of the styles that Doxter applies to your content:
 - Comma-style quotes into their curly equivalent.
 - Replace existing spaces with non-break where appropriate
 
+In Chinese and Japanese, type curly quotes, such as `“你好”`. Straight quotes often turn the wrong way there, because quotations don’t have spaces around them.
+
 ## Usage
 Doxter applies typography styles to Doxter fields and the `doxter` filter by default, through the **Enable Typography Styles?** plugin setting or the `addTypographyStyles` [parsing option](docs:feature-tour/parsing-options). Typography processing also adds hyphenation unless you set `addTypographyHyphenation` to `false`.
 

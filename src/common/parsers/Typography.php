@@ -3,8 +3,6 @@ namespace verbb\doxter\common\parsers;
 
 use Craft;
 
-use Michelf\SmartyPantsTypographer;
-
 use PHP_Typography\PHP_Typography;
 use PHP_Typography\Settings;
 
@@ -27,7 +25,7 @@ class Typography extends BaseParser
 
     public function parse(string $source, array $options = []): mixed
     {
-        $source = SmartyPantsTypographer::defaultTransform($source);
+        $source = (new SmartQuotes())->transform($source);
         $source = $this->_hideDashes($source);
 
         // With parser errors ignored, the library drops a `<` that doesn't start a tag. Leave scripts, styles and comments alone.
