@@ -73,16 +73,16 @@ class Extension extends AbstractExtension
     }
 
     /**
-     * @param string $source
+     * @param string|null $source
      * @param array $options Filter arguments passed in from twig
      *
      * @return Markup
      */
-    public function doxterTypography(string $source = '', array $options = []): Markup
+    public function doxterTypography(?string $source = '', array $options = []): Markup
     {
         $addTypographyHyphenation = $options['addTypographyHyphenation'] ?? Doxter::$plugin->getSettings()->addTypographyHyphenation;
 
-        $source = Doxter::$plugin->getService()->parseTypography($source, compact('addTypographyHyphenation'));
+        $source = Doxter::$plugin->getService()->parseTypography($source ?? '', compact('addTypographyHyphenation'));
         $source = Doxter::$plugin->getService()->purifyHtml($source, $options);
 
         return Template::raw($source);
