@@ -41,6 +41,9 @@ class Typography extends BaseParser
     {
         $settings = new Settings();
 
+        // This replaces words from a US English list, which are often right as typed in other languages and in names
+        $settings->set_smart_diacritics(false);
+
         // Collapsing spaces also removes the one after a trailing slash or underscore, or an image that starts a block. Browsers collapse repeated spaces anyway.
         $settings->set_space_collapse(false);
         $settings->set_hyphenation($options['addTypographyHyphenation'] ?? true);
