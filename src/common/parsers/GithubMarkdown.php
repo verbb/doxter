@@ -27,6 +27,32 @@ class GithubMarkdown extends BaseGithubMarkdown
     }
 
     /**
+     * The library ends an HTML block at the first self-closing tag inside it. Carry on until the block is closed, or there's a blank line before text that isn't indented.
+     */
+    protected function consumeHtml($lines, $current): array
+    {
+        [$block, $end] = parent::consumeHtml($lines, $current);
+
+        $next = $this->_nextHtmlLine($lines, $end);
+
+        if ($next === null || str_starts_with($lines[$current], '<!--') || !str_contains($block['content'], '/>')) {
+            return [$block, $end];
+        }
+
+        $close = $this->_findClosingLine($lines, $current);
+
+        while ($next !== null && $end < $close) {
+            while ($end < $next) {
+                $block['content'] .= "\n" . $lines[++$end];
+            }
+
+            $next = $this->_nextHtmlLine($lines, $end);
+        }
+
+        return [$block, $end];
+    }
+
+    /**
      * Only outputs the start number when it makes a difference. Nested lists always start at 1, because indenting an item in the editor keeps its old number.
      */
     protected function renderList($block): string
@@ -101,6 +127,54 @@ class GithubMarkdown extends BaseGithubMarkdown
 
     // Private Methods
     // =========================================================================
+
+    /**
+     * Returns the line that closes the HTML block starting at `$current`, or `$current` if it's never closed.
+     */
+    private function _findClosingLine(array $lines, int $current): int
+    {
+        if (!preg_match('/^<([a-z0-9]+)/i', $lines[$current], $matches)) {
+            return $current;
+        }
+
+        $html = implode("\n", array_slice($lines, $current));
+        $pattern = '~<!--.*?-->|<(/?)' . $matches[1] . '(?=[\s/>])(?:[^>"\']|"[^"]*"|\'[^\']*\')*>~is';
+        $level = 0;
+
+        preg_match_all($pattern, $html, $tags, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+
+        foreach ($tags as $tag) {
+            [$text, $offset] = $tag[0];
+
+            if (str_starts_with($text, '<!--')) {
+                continue;
+            }
+
+            if (!str_ends_with($text, '/>')) {
+                $level += str_starts_with($text, '</') ? -1 : 1;
+            }
+
+            if ($level <= 0) {
+                return $current + substr_count($html, "\n", 0, $offset + strlen($text));
+            }
+        }
+
+        return $current;
+    }
+
+    /**
+     * Returns the next line with text, or `null` when it follows a blank line and isn't indented, as that's where the block ends.
+     */
+    private function _nextHtmlLine(array $lines, int $current): ?int
+    {
+        for ($next = $current + 1; trim($lines[$next] ?? '') === ''; $next++) {
+            if (!isset($lines[$next])) {
+                return null;
+            }
+        }
+
+        return $next === $current + 1 || preg_match('/^(?: {4}|\t)/', $lines[$next]) ? $next : null;
+    }
 
     private function _keepWithinCell(array $parsed, string $text): array
     {

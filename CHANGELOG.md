@@ -9,6 +9,7 @@
 ### Fixed
 - Fixed text disappearing, or an error being thrown, when typography styles are applied to a very long word, number or web address.
 - Fixed content not being formatted after a line such as `<18s are $5, >65s are free`, and text being removed after an escaped `\<`.
+- Fixed HTML being shown as code after a self-closing tag, such as `<br />` or `<img />`, in content and shortcode templates.
 - Fixed Doxter content of `0` not being output.
 - Fixed numbered lists always starting at 1 instead of the number typed, such as steps with an image or code block between them.
 - Fixed table columns being merged when more than one cell in a row has an asterisk or other formatting marker, such as a footnote marker.
