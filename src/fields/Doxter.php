@@ -112,6 +112,12 @@ class Doxter extends Field
         return $value === '' ? null : StringHelper::encodeMb4($value);
     }
 
+    public function isValueEmpty(mixed $value, ElementInterface $element): bool
+    {
+        // The value is always an object, which Craft never treats as empty
+        return trim($this->normalizeValue($value, $element)->getRaw()) === '';
+    }
+
 
     // Protected Methods
     // =========================================================================

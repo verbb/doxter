@@ -13,6 +13,7 @@
 - Fixed the starter audio and video shortcode templates showing their markup when used on the same line as text.
 - Fixed `doxterFile` changing headings and code samples that contained a `---` line, and losing the start of some files without front matter on older versions of `spatie/yaml-front-matter`.
 - Fixed `:empty:` and `:notempty:` queries for blank Doxter fields on Craft 5.8.21 and earlier.
+- Fixed required Doxter fields being able to be saved blank.
 
 ## 6.0.11 - 2026-11-05
 
