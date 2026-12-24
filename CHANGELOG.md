@@ -20,6 +20,7 @@
 - Fixed typography styles adding invisible characters to table of contents text, and to email and web addresses copied from the page. Hyphens in those addresses are also kept.
 - Fixed phone numbers and other hyphenated numbers being shown in the wrong order on right-to-left sites.
 - Fixed typography styles removing the space after a word ending in a slash or underscore, and after an image at the start of a paragraph, list item, heading or table cell.
+- Fixed typography styles adding spaces inside a double dash, and between a dash and the punctuation after it.
 - Fixed number emoji, such as 1️⃣, showing as a digit and an empty box in Safari.
 - Fixed typography hyphenation not working for languages with a region, such as `de-DE`.
 - Fixed `doxterTypography` ignoring the `addTypographyHyphenation` option and setting, and throwing an error on an empty field.

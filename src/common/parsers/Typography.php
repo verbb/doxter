@@ -28,6 +28,7 @@ class Typography extends BaseParser
     public function parse(string $source, array $options = []): mixed
     {
         $source = SmartyPantsTypographer::defaultTransform($source);
+        $source = $this->_hideDashes($source);
 
         // With parser errors ignored, the library drops a `<` that doesn't start a tag. Leave scripts, styles and comments alone.
         $source = preg_replace('/(?:<(script|style|textarea|title)\b.*?<\/\1\s*>|<!--.*?-->)(*SKIP)(*FAIL)|<(?!\/?[a-z]|!|\?)/is', '&lt;', $source) ?? $source;
@@ -35,6 +36,7 @@ class Typography extends BaseParser
         $this->_typographer ??= new PHP_Typography();
 
         $source = $this->_typographer->process_textnodes($source, $this->_applyFixes(...), $this->_getSettings($source, $options));
+        $source = $this->_restoreDashes($source);
 
         // Safari can't draw an emoji such as 1️⃣ when its digit is in a `<span>` of its own
         $source = preg_replace('/<span class="numbers">(\d+)<\/span>(?=\x{FE0F}?\x{20E3})/u', '$1', $source) ?? $source;
@@ -107,6 +109,25 @@ class Typography extends BaseParser
         if ($node->data === '') {
             $node->data = $text;
         }
+    }
+
+    /**
+     * The library adds thin spaces around dashes. Hides the ones where they'd split a double dash, or separate one from the punctuation after it.
+     */
+    private function _hideDashes(string $html): string
+    {
+        return preg_replace([
+            '/(?:—|&#8212;){2}/u',
+            '/(?:—|&#8212;)(?=[.,;:!?…)\]»]|&#(?:8230|187);|(?:[”’]|&#(?:8221|8217);)(?!\w))/u',
+        ], ["\u{2E3A}\u{2060}", "\u{2E3B}\u{2060}"], $html) ?? $html;
+    }
+
+    private function _restoreDashes(string $html): string
+    {
+        $html = strtr($html, ["\u{2E3A}\u{2060}" => '——', "\u{2E3B}\u{2060}" => '—']);
+
+        // En dashes are only spaced when they touch the text on both sides, so these can be fixed afterwards
+        return preg_replace('/\x{2009}–\x{2009}(?=[.,;:!?)\]])/u', '–', $html) ?? $html;
     }
 
     /**
