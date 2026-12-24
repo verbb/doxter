@@ -10,6 +10,7 @@
 - Fixed text disappearing, or an error being thrown, when typography styles are applied to a very long word, number or web address.
 - Fixed content not being formatted after a line such as `<18s are $5, >65s are free`, and text being removed after an escaped `\<`.
 - Fixed Doxter content of `0` not being output.
+- Fixed numbered lists always starting at 1 instead of the number typed, such as steps with an image or code block between them.
 - Fixed table columns being merged when more than one cell in a row has an asterisk or other formatting marker, such as a footnote marker.
 - Fixed hexadecimal character references typed into Doxter fields being converted to characters.
 - Fixed some headings having a duplicate or empty anchor ID, and headings that start with a number or non-ASCII letter losing their anchor on Craft 5.10.3 and earlier.

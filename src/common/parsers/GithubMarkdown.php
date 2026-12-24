@@ -8,6 +8,15 @@ use cebe\markdown\GithubMarkdown as BaseGithubMarkdown;
  */
 class GithubMarkdown extends BaseGithubMarkdown
 {
+    // Properties
+    // =========================================================================
+
+    /**
+     * @inheritdoc
+     */
+    public $keepListStartNumber = true;
+
+
     // Protected Methods
     // =========================================================================
 
@@ -15,6 +24,21 @@ class GithubMarkdown extends BaseGithubMarkdown
     {
         // HTML element names can't start with a digit
         return !ctype_digit($line[1] ?? '') && parent::identifyHtml($line, $lines, $current);
+    }
+
+    /**
+     * Only outputs the start number when it makes a difference. Nested lists always start at 1, because indenting an item in the editor keeps its old number.
+     */
+    protected function renderList($block): string
+    {
+        $start = (int)($block['attr']['start'] ?? 1);
+        unset($block['attr']['start']);
+
+        if ($start !== 1 && !in_array('list', array_slice($this->context, 1), true)) {
+            $block['attr']['start'] = $start;
+        }
+
+        return parent::renderList($block);
     }
 
     /**
