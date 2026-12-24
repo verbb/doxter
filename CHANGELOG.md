@@ -43,6 +43,7 @@
 - Fixed Doxter fields having no accessible name, and their label not focusing the editor.
 - Fixed a new field’s **Enabled Toolbar Icons** being reset when it failed to save.
 - Fixed toolbar icons that were disabled in Doxter 3 being enabled again after upgrading.
+- Fixed the plugin settings page not saying when a setting is overridden by `config/doxter.php`.
 
 ## 6.0.11 - 2026-11-05
 

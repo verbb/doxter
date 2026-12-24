@@ -17,6 +17,7 @@
     name: 'addTypographyStyles',
     on: settings.addTypographyStyles,
     errors: settings.getErrors('addTypographyStyles'),
+    warning: macros.configWarning('addTypographyStyles', 'doxter'),
 }) }}
 
 {{ forms.lightswitchField({
@@ -24,6 +25,7 @@
     name: 'parseShortcodes',
     on: settings.parseShortcodes,
     errors: settings.getErrors('parseShortcodes'),
+    warning: macros.configWarning('parseShortcodes', 'doxter'),
 }) }}
 
 {{ forms.lightswitchField({
@@ -31,6 +33,7 @@
     name: 'parseReferenceTags',
     on: settings.parseReferenceTags,
     errors: settings.getErrors('parseReferenceTags'),
+    warning: macros.configWarning('parseReferenceTags', 'doxter'),
 }) }}
 
 <hr>
@@ -42,6 +45,7 @@
     name: 'addHeaderAnchors',
     on: settings.addHeaderAnchors,
     errors: settings.getErrors('addHeaderAnchors'),
+    warning: macros.configWarning('addHeaderAnchors', 'doxter'),
 }) }}
 
 {{ forms.selectField({
@@ -58,6 +62,7 @@
     },
     value: settings.startingHeaderLevel,
     errors: settings.getErrors('startingHeaderLevel'),
+    warning: macros.configWarning('startingHeaderLevel', 'doxter'),
 }) }}
 
 {{ forms.checkboxGroupField({
@@ -74,6 +79,7 @@
     },
     values: settings.addHeaderAnchorsTo,
     errors: settings.getErrors('addHeaderAnchorsTo'),
+    warning: macros.configWarning('addHeaderAnchorsTo', 'doxter'),
 }) }}
 
 <hr>
@@ -90,6 +96,7 @@
     required: true,
     value: settings.codeBlockSnippet,
     errors: settings.getErrors('codeBlockSnippet'),
+    warning: macros.configWarning('codeBlockSnippet', 'doxter'),
 }) }}
 
 <button class="addPrismSnippetBtn btn" data-highlighter="PrismJs">Prism JS</button>
