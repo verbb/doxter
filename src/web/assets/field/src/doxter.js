@@ -36,6 +36,12 @@ Doxter.prototype.createReferenceTags = function (type, elements) {
 
     for (var i = 0; i < elements.length; i++) {
         tag = type.toLowerCase() + ":" + elements[i].id;
+
+        // Only add the site when it isn't the one being edited, so content can still be shared between sites. Users don't belong to a site.
+        if (type !== 'User' && this.config.siteId && elements[i].siteId && elements[i].siteId != this.config.siteId) {
+            tag = tag + "@" + elements[i].siteId;
+        }
+
         tags = tags + "{" + tag + "}";
     }
 
@@ -65,6 +71,8 @@ Doxter.prototype.createSelectionModal = function (type, criteria, multiSelect) {
     Craft.createElementSelectorModal('craft\\elements\\' + type, {
         multiSelect: !!multiSelect,
         criteria: criteria || {},
+        // Open on the site being edited, which isn't always the control panel's current site
+        defaultSiteId: this.config.siteId,
         onSelect: function (elements) {
             var tags = self.createReferenceTags(type, elements);
 
@@ -261,6 +269,7 @@ Doxter.prototype.configure = function (settings) {
 
     return {
         element: document.getElementById(self.id),
+        siteId: settings.siteId,
         status: false,
         toolbarTips: true,
         toolbarGuideIcon: false,

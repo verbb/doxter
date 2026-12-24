@@ -21,6 +21,7 @@
 - Fixed the word “verbatim” being removed from links and other bracketed text that aren’t shortcodes.
 - Fixed the starter audio and video shortcode templates showing their markup when used on the same line as text, and the starter image template breaking the content after it when used with a wrapper and caption.
 - Fixed reference tags to another element’s Doxter field breaking the paragraph, list, heading or table around them.
+- Fixed reference tags not resolving when the element was chosen from another site in the element selector.
 - Fixed reference tags for an empty attribute, such as an asset’s alternative text, outputting the element’s URL.
 - Fixed an error when a system message or other sandboxed template output a Doxter field containing a shortcode, or its table of contents.
 - Fixed an error when using `length`, `is empty` or `default` on a Doxter field on Craft 5.5 and earlier.

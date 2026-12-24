@@ -174,7 +174,7 @@ class Doxter extends Field
         $inputId = Html::id($this->handle);
         $namespacedId = $view->namespaceInputId($inputId);
 
-        $settings = Json::encode($this->settings);
+        $settings = Json::encode($this->settings + ['siteId' => $element?->siteId]);
 
         $view->registerAssetBundle(DoxterFieldAsset::class);
         $view->registerJs("new Doxter().init('{$namespacedId}', {$settings}).render();");
