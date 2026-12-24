@@ -320,8 +320,10 @@ class Service extends Component
     }
 
     /**
-     * Decodes html entities starting with &#x generally associated with emoji
+     * Decodes the hexadecimal entities that `StringHelper::encodeMb4()` stores for emoji and other 4-byte characters
      * Handles emoji within code blocks that are in the &amp;#x format
+     *
+     * The encoder never writes shorter references, so those are the author's own and are left alone.
      *
      * @param $value
      *
@@ -329,7 +331,7 @@ class Service extends Component
      */
     public function decodeUnicodeEntities($value): array|string|null
     {
-        return preg_replace_callback('/((\&\#x[a-z\d]+\;)|(\&amp\;\#x[a-z\d]+\;))/i', function($matches) {
+        return preg_replace_callback('/(&(?:amp;)?#x(?:[1-9a-f]|10)[0-9a-f]{4};)/i', function($matches) {
             return html_entity_decode($matches[1], ENT_HTML5, Craft::$app->charset);
         }, $value);
     }

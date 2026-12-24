@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed hexadecimal character references typed into Doxter fields being converted to characters.
+
 ## 6.0.11 - 2026-11-05
 
 ### Fixed
