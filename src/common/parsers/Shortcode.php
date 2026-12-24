@@ -258,7 +258,8 @@ class Shortcode extends BaseParser
      */
     protected function getRegex(): string
     {
-        return '\\[(\\[?)([a-z]{3,})(?![\\w-])([^\\]\\/]*(?:\\/(?!\\])[^\\]\\/]*)*?)(?:(\\/)\\]|\\](?:([^\\[]*+(?:\\[(?!\\/\\2\\])[^\\[]*+)*+)\\[\\/\\2\\])?)(\\]?)';
+        // `[name text](` is a Markdown link or image, unless the shortcode is closed before another one with that name opens
+        return '\\[(\\[?)([a-z]{3,})(?![\\w-])([^\\]\\/]*(?:\\/(?!\\])[^\\]\\/]*)*?)(?:(\\/)\\]|\\](?!\\([^\\[]*+(?:\\[(?!\\/?\\2(?![\\w-]))[^\\[]*+)*+(?:\\[\\2|\\z))(?:([^\\[]*+(?:\\[(?!\\/\\2\\])[^\\[]*+)*+)\\[\\/\\2\\])?)(\\]?)';
     }
 
     /**
