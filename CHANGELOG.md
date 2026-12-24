@@ -31,6 +31,7 @@
 - Fixed required Doxter fields being able to be saved blank.
 - Fixed Doxter fields in collapsed Matrix blocks looking empty when the block is expanded.
 - Fixed the sticky toolbar only being positioned for the first Doxter field on a page, and a JavaScript error when that field had no toolbar.
+- Fixed **Create Link** and **Insert Image** repeating the whole line when used on an existing link or image. **Create Link** now removes the link.
 - Fixed **Insert Image** adding the selected text to the image’s URL instead of its description.
 - Fixed the Bold and Italic buttons removing underscores and asterisks from links, reference tags and words in the selected text.
 - Fixed turning off bold or italic across several lines leaving asterisks behind.
