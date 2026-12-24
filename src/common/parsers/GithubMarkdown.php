@@ -74,6 +74,18 @@ class GithubMarkdown extends BaseGithubMarkdown
     }
 
     /**
+     * Drops the `>` from `>text` lines inside a quote, which the library only does for `> text`. Leaves `>5`, `>$50` and `>=18` alone.
+     */
+    protected function consumeQuote($lines, $current): array
+    {
+        for ($i = $current; isset($lines[$i]) && ltrim($lines[$i]) !== ''; $i++) {
+            $lines[$i] = preg_replace('/^>(?=[^ \t=])(?!(?:[-.$]|€|£|¥)?\d)/', '> ', $lines[$i]);
+        }
+
+        return parent::consumeQuote($lines, $current);
+    }
+
+    /**
      * Only outputs the start number when it makes a difference. Nested lists always start at 1, because indenting an item in the editor keeps its old number.
      */
     protected function renderList($block): string

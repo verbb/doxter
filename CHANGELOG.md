@@ -15,6 +15,7 @@
 - Fixed numbered lists always starting at 1 instead of the number typed, such as steps with an image or code block between them.
 - Fixed table columns being merged when more than one cell in a row has an asterisk or other formatting marker, such as a footnote marker.
 - Fixed links not working when they come straight after text in square brackets, such as `[PDF] [Price list](https://example.com)`.
+- Fixed a stray `>` in quotes where only some lines have a space after it.
 - Fixed hexadecimal character references typed into Doxter fields being converted to characters.
 - Fixed some headings having a duplicate or empty anchor ID, and headings that start with a number or non-ASCII letter losing their anchor on Craft 5.10.3 and earlier.
 - Fixed the **Container Snippet** setting not applying to code blocks for languages with numbers or symbols in their name, such as `c++` or `html5`.
