@@ -37,7 +37,8 @@ class DoxterData extends Markup
 
     public function count(): int
     {
-        return mb_strlen((string)$this->getHtml(), $this->getCharset());
+        // `getCharset()` needs Twig 3.15, which Craft only requires from 5.6
+        return mb_strlen((string)$this->getHtml(), Craft::$app->charset);
     }
 
     public function jsonSerialize(): string
