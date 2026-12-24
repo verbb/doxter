@@ -15,6 +15,7 @@ class Header extends BaseParser
     protected ?int $startingHeaderLevel = null;
 
     private array $_slugCounts = [];
+    private array $_usedSlugs = [];
 
 
     // Public Methods
@@ -36,10 +37,12 @@ class Header extends BaseParser
         $this->addHeaderAnchorsTo = $addHeaderAnchorsTo;
         $this->startingHeaderLevel = $startingHeaderLevel;
         $this->_slugCounts = [];
+        $this->_usedSlugs = [];
 
         // Match against all header tags
         $headers = implode('|', array_map('trim', ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']));
         $pattern = sprintf('/<(?<tag>%s)>(?<text>.*?)<\/(%s)>/i', $headers, $headers);
+
         return preg_replace_callback($pattern, [$this, 'handleMatch'], $source);
     }
 
@@ -80,9 +83,23 @@ class Header extends BaseParser
     private function _getUniqueSlug(string $text): string
     {
         $slug = ElementHelper::generateSlug($text);
-        $count = ($this->_slugCounts[$slug] ?? 0) + 1;
-        $this->_slugCounts[$slug] = $count;
 
-        return $count === 1 ? $slug : sprintf('%s-%s', $slug, $count);
+        // Headings without any slug characters, such as an emoji, still need something to link to
+        if ($slug === '') {
+            $slug = 'heading';
+        }
+
+        $count = $this->_slugCounts[$slug] ?? 0;
+
+        // A numbered slug may already belong to another heading, such as `Foo 2` in `Foo`, `Foo 2`, `Foo`
+        do {
+            $count++;
+            $uniqueSlug = $count === 1 ? $slug : sprintf('%s-%s', $slug, $count);
+        } while (isset($this->_usedSlugs[$uniqueSlug]));
+
+        $this->_slugCounts[$slug] = $count;
+        $this->_usedSlugs[$uniqueSlug] = true;
+
+        return $uniqueSlug;
     }
 }
