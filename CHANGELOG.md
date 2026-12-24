@@ -25,6 +25,7 @@
 - Fixed the sticky toolbar only being positioned for the first Doxter field on a page, and a JavaScript error when that field had no toolbar.
 - Fixed pressing F11 in the editor opening a broken fullscreen view.
 - Fixed a new field’s **Enabled Toolbar Icons** being reset when it failed to save.
+- Fixed toolbar icons that were disabled in Doxter 3 being enabled again after upgrading.
 
 ## 6.0.11 - 2026-11-05
 
