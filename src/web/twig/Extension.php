@@ -2,6 +2,7 @@
 namespace verbb\doxter\web\twig;
 
 use verbb\doxter\Doxter;
+use verbb\doxter\fields\data\DoxterData;
 
 use craft\helpers\Template;
 use craft\redactor\FieldData;
@@ -55,6 +56,11 @@ class Extension extends AbstractExtension
      */
     public function doxter(mixed $source = '', array $options = []): mixed
     {
+        // As a string, a field value is its finished HTML, so options would be applied too late
+        if ($source instanceof DoxterData) {
+            return $source->getHtml($options);
+        }
+
         $parsed = Doxter::$plugin->getService()->parse($source, $options);
 
         if (is_object($source) && $source instanceof FieldData) {

@@ -26,6 +26,7 @@
 - Fixed reference tags for an empty attribute, such as an asset’s alternative text, outputting the element’s URL.
 - Fixed an error when a system message or other sandboxed template output a Doxter field containing a shortcode, or its table of contents.
 - Fixed an error when using `length`, `is empty` or `default` on a Doxter field on Craft 5.5 and earlier.
+- Fixed the `doxter` filter and function parsing a Doxter field’s content twice and ignoring most options. Options your templates already pass will now apply, including `allowUnsafeHtml`, which turns off purifying for that content.
 - Fixed `doxterFile` changing headings and code samples that contained a `---` line, and losing the start of some files without front matter on older versions of `spatie/yaml-front-matter`.
 - Fixed shortcodes not being rendered in GraphQL results from GraphiQL, which could then be cached for the public API.
 - Fixed emoji in Doxter fields being stored as HTML entities when the database supports them. Existing content updates when the field is next changed, or when its element is resaved.
