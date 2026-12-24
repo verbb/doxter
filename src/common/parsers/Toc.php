@@ -93,6 +93,9 @@ class Toc extends BaseParser
             $text .= $child->textContent;
         }
 
+        // Typography adds soft hyphens and zero-width spaces to the rendered heading, which aren't part of its text
+        $text = str_replace(["\u{00AD}", "\u{200B}"], '', $text);
+
         return trim(preg_replace('/\s+/u', ' ', $text) ?? $text);
     }
 
