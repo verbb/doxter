@@ -22,6 +22,7 @@
 - Fixed `:empty:` and `:notempty:` queries for blank Doxter fields on Craft 5.8.21 and earlier.
 - Fixed required Doxter fields being able to be saved blank.
 - Fixed the sticky toolbar only being positioned for the first Doxter field on a page, and a JavaScript error when that field had no toolbar.
+- Fixed a new field’s **Enabled Toolbar Icons** being reset when it failed to save.
 
 ## 6.0.11 - 2026-11-05
 

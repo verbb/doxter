@@ -71,7 +71,8 @@ class Doxter extends Field
 
     public function getSettingsHtml(): ?string
     {
-        if (!$this->id) {
+        // A new field that failed validation already has the chosen icons
+        if (!$this->id && !$this->hasErrors()) {
             $this->enabledToolbarIconNames = [
                 'bold' => true,
                 'italic' => true,
