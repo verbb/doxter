@@ -8,9 +8,14 @@ use Craft;
 use craft\base\ElementInterface;
 use craft\base\Field;
 use craft\db\mysql\Schema;
+use craft\helpers\Gql;
 use craft\helpers\Html;
 use craft\helpers\Json;
 use craft\helpers\StringHelper;
+use craft\web\View;
+
+use GraphQL\Type\Definition\ResolveInfo;
+use GraphQL\Type\Definition\Type;
 
 class Doxter extends Field
 {
@@ -99,6 +104,36 @@ class Doxter extends Field
             'field' => $this,
             'toolbarIconOptions' => $this->getToolbarIconOptions(),
         ]);
+    }
+
+    public function getContentGqlType(): Type|array
+    {
+        return [
+            'name' => $this->handle,
+            'type' => Type::string(),
+            'resolve' => function($source, array $arguments, $context, ResolveInfo $resolveInfo) {
+                $fieldName = Gql::getFieldNameWithAlias($resolveInfo, $source, $context);
+                $value = $source->getFieldValue($fieldName);
+
+                // GraphiQL runs in the control panel and the user's language, but shares cached results with the API, so always render for the site
+                if ($value instanceof DoxterData) {
+                    $view = Craft::$app->getView();
+                    $templateMode = $view->getTemplateMode();
+                    $language = Craft::$app->language;
+                    $view->setTemplateMode(View::TEMPLATE_MODE_SITE);
+                    Craft::$app->language = Craft::$app->getSites()->getCurrentSite()->language;
+
+                    try {
+                        $value = $value->getHtml();
+                    } finally {
+                        $view->setTemplateMode($templateMode);
+                        Craft::$app->language = $language;
+                    }
+                }
+
+                return Gql::applyDirectives($source, $resolveInfo, $value);
+            },
+        ];
     }
 
     public function normalizeValue(mixed $value, ?ElementInterface $element = null): mixed

@@ -20,6 +20,7 @@
 - Fixed reference tags for an empty attribute, such as an asset’s alternative text, outputting the element’s URL.
 - Fixed an error when using `length`, `is empty` or `default` on a Doxter field on Craft 5.5 and earlier.
 - Fixed `doxterFile` changing headings and code samples that contained a `---` line, and losing the start of some files without front matter on older versions of `spatie/yaml-front-matter`.
+- Fixed shortcodes not being rendered in GraphQL results from GraphiQL, which could then be cached for the public API.
 - Fixed `:empty:` and `:notempty:` queries for blank Doxter fields on Craft 5.8.21 and earlier.
 - Fixed required Doxter fields being able to be saved blank.
 - Fixed Doxter fields in collapsed Matrix blocks looking empty when the block is expanded.
