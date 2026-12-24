@@ -386,11 +386,58 @@ Doxter.prototype.connectLabel = function () {
 };
 
 /**
+ * Keeps the cursor's line clear of the toolbar and Craft's headers and footers, as CodeMirror only keeps it inside the window
+ */
+Doxter.prototype.keepCursorVisible = function () {
+    var codemirror = this.editor.codemirror;
+    var wrapper = codemirror.getWrapperElement();
+
+    codemirror.on('scrollCursorIntoView', function (instance, event) {
+        var panel = wrapper.closest('.slideout, .lp-editor-container');
+        var covers = [
+            wrapper.closest('.doxter').querySelector('.editor-toolbar'),
+            panel ? panel.querySelector('header') : document.querySelector('body.fixed-header #header'),
+        ];
+        var footer = panel ? panel.querySelector('.so-footer, footer') : null;
+        var container = wrapper.parentElement;
+
+        while (container && container !== document.body && !(container.scrollHeight > container.clientHeight && /auto|scroll/.test(window.getComputedStyle(container).overflowY))) {
+            container = container.parentElement;
+        }
+
+        if (!container || container === document.body) {
+            container = window;
+        }
+
+        // The toolbar can move with the page near the end of a field, so check again after scrolling
+        for (var i = 0; i < 3; i++) {
+            var cursor = codemirror.cursorCoords(null, 'window');
+            var top = Math.max.apply(null, covers.map(function (cover) {
+                return cover ? cover.getBoundingClientRect().bottom : 0;
+            }));
+            var distance = Math.min(cursor.top - top, 0);
+
+            if (distance > -1 && footer && footer.offsetHeight) {
+                distance = Math.max(cursor.bottom - footer.getBoundingClientRect().top, 0);
+            }
+
+            if (Math.abs(distance) < 1) {
+                break;
+            }
+
+            event.preventDefault();
+            container.scrollBy({ top: distance, behavior: 'instant' });
+        }
+    });
+};
+
+/**
  * Render Doxter in all its beauty
  */
 Doxter.prototype.render = function () {
     this.editor = new SimpleMDE(this.config);
     this.setNativeSpellcheck();
+    this.keepCursorVisible();
     this.connectLabel();
     /*
         Refresh the editor when switching between tabs on the content-editor.

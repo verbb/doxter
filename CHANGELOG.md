@@ -34,6 +34,7 @@
 - Fixed `:empty:` and `:notempty:` queries for blank Doxter fields on Craft 5.8.21 and earlier.
 - Fixed required Doxter fields being able to be saved blank.
 - Fixed Doxter fields in collapsed Matrix blocks looking empty when the block is expanded.
+- Fixed the editor’s cursor going behind the toolbar, or Craft’s headers and footers, when moving through a long field.
 - Fixed the sticky toolbar only being positioned for the first Doxter field on a page, and a JavaScript error when that field had no toolbar.
 - Fixed the editor losing focus after a reference tag is inserted, and toolbar buttons moving the cursor to the start of the line on phones.
 - Fixed **Create Link** and **Insert Image** repeating the whole line when used on an existing link or image. **Create Link** now removes the link.
