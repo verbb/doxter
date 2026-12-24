@@ -8,6 +8,7 @@
 
 ### Fixed
 - Fixed text disappearing, or an error being thrown, when typography styles are applied to a very long word, number or web address.
+- Fixed code between three backticks on one line, such as ` ```npm install``` `, being removed and the rest of the content being shown as code, and stray backticks around code between two.
 - Fixed content not being formatted after a line such as `<18s are $5, >65s are free`, and text being removed after an escaped `\<`.
 - Fixed HTML being shown as code after a self-closing tag, such as `<br />` or `<img />`, in content and shortcode templates.
 - Fixed Doxter content of `0` not being output.

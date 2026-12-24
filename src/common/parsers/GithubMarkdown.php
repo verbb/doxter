@@ -53,6 +53,14 @@ class GithubMarkdown extends BaseGithubMarkdown
     }
 
     /**
+     * Text after an opening backtick fence can't contain backticks, so a line that does is inline code.
+     */
+    protected function identifyFencedCode($line): bool
+    {
+        return parent::identifyFencedCode($line) && !preg_match('/^ *`+[^`]+`/', $line);
+    }
+
+    /**
      * Only outputs the start number when it makes a difference. Nested lists always start at 1, because indenting an item in the editor keeps its old number.
      */
     protected function renderList($block): string
@@ -122,6 +130,20 @@ class GithubMarkdown extends BaseGithubMarkdown
     protected function parseEscape($text): array
     {
         return str_starts_with($text, '\\<') ? [['text', '&lt;'], 2] : parent::parseEscape($text);
+    }
+
+    /**
+     * Allows inline code between two or more backticks without spaces inside them.
+     *
+     * @marker `
+     */
+    protected function parseInlineCode($text): array
+    {
+        if (preg_match('/^(``+)(?![\s`])(.+?)(?<![\s`])\1(?!`)/s', $text, $matches)) {
+            return [['inlineCode', $matches[2]], strlen($matches[0])];
+        }
+
+        return parent::parseInlineCode($text);
     }
 
 
