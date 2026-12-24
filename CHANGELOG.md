@@ -14,6 +14,7 @@
 - Fixed Doxter content of `0` not being output.
 - Fixed numbered lists always starting at 1 instead of the number typed, such as steps with an image or code block between them.
 - Fixed table columns being merged when more than one cell in a row has an asterisk or other formatting marker, such as a footnote marker.
+- Fixed tables not being recognised directly below a line of text, and headings, lists, quotes and code directly below a table being added to it.
 - Fixed links not working when they come straight after text in square brackets, such as `[PDF] [Price list](https://example.com)`.
 - Fixed a stray `>` in quotes where only some lines have a space after it.
 - Fixed hexadecimal character references typed into Doxter fields being converted to characters.

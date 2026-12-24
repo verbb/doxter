@@ -33,6 +33,20 @@ class GithubMarkdown extends BaseGithubMarkdown
         parent::prepareMarkers($text);
     }
 
+    /**
+     * Ends the paragraph where a table starts, as the library does for headings, lists and quotes.
+     */
+    protected function consumeParagraph($lines, $current): array
+    {
+        for ($i = $current + 1; isset($lines[$i]) && ltrim($lines[$i]) !== ''; $i++) {
+            if (str_contains($lines[$i + 1] ?? '', '|') && $this->identifyTable($lines[$i], $lines, $i) && !$this->identifyUl($lines[$i + 1])) {
+                $lines = array_slice($lines, 0, $i);
+            }
+        }
+
+        return parent::consumeParagraph($lines, $current);
+    }
+
     protected function identifyHtml($line, $lines, $current): bool
     {
         // HTML element names can't start with a digit
@@ -98,6 +112,29 @@ class GithubMarkdown extends BaseGithubMarkdown
         }
 
         return parent::renderList($block);
+    }
+
+    /**
+     * Ends the table where another block starts. A line with a pipe is always a row.
+     */
+    protected function consumeTable($lines, $current): array
+    {
+        for ($i = $current + 2; isset($lines[$i]) && ltrim($lines[$i]) !== ''; $i++) {
+            $line = $lines[$i];
+
+            if (!str_contains($line, '|') && (
+                ($line[0] === '#' && $this->identifyHeadline($line, $lines, $i))
+                || $this->identifyQuote($line, $lines, $i)
+                || $this->identifyFencedCode($line)
+                || $this->identifyUl($line)
+                || $this->identifyOl($line, $lines, $i)
+                || $this->identifyHr($line)
+            )) {
+                $lines = array_slice($lines, 0, $i);
+            }
+        }
+
+        return parent::consumeTable($lines, $current);
     }
 
     /**
