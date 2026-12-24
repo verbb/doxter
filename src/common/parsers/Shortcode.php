@@ -141,8 +141,11 @@ class Shortcode extends BaseParser
             return str_replace(' verbatim', '', $matchedContent);
         }
 
+        // The pattern also takes a bracket on either side, which belongs to the content around the shortcode
+        [$before, $after] = [$matches[1], $matches[6]];
+
         if ($this->exists($shortcode->name)) {
-            return call_user_func($this->getCallback($shortcode->name), $shortcode);
+            return $before . call_user_func($this->getCallback($shortcode->name), $shortcode) . $after;
         }
 
         $variables = array_merge($shortcode->params, [
@@ -164,7 +167,7 @@ class Shortcode extends BaseParser
             return $matchedContent;
         }
 
-        return Craft::$app->getView()->renderTemplate($template, $variables);
+        return $before . Craft::$app->getView()->renderTemplate($template, $variables) . $after;
     }
 
     /**
