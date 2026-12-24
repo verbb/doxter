@@ -261,8 +261,21 @@ class Shortcode extends BaseParser
      */
     protected function getRegex(): string
     {
+        $names = array_map('strval', array_merge(
+            array_keys($this->shortcodes),
+            array_keys(Doxter::$plugin->getSettings()->getRegisteredShortcodeTags()),
+        ));
+
+        // A stray `:` in a mapping gives an empty name, which would match any bracket
+        $names = array_filter($names, 'strlen');
+
+        // Longest first, so that a name isn't matched by a shorter one it starts with
+        usort($names, static fn(string $a, string $b): int => strlen($b) <=> strlen($a));
+
+        $names = array_map(static fn(string $name): string => preg_quote($name, '/'), $names);
+
         // `[name text](` is a Markdown link or image, unless the shortcode is closed before another one with that name opens
-        return '\\[(\\[?)([a-z]{3,})(?![\\w-])([^\\]\\/]*(?:\\/(?!\\])[^\\]\\/]*)*?)(?:(\\/)\\]|\\](?!\\([^\\[]*+(?:\\[(?!\\/?\\2(?![\\w-]))[^\\[]*+)*+(?:\\[\\2|\\z))(?:([^\\[]*+(?:\\[(?!\\/\\2\\])[^\\[]*+)*+)\\[\\/\\2\\])?)(\\]?)';
+        return '\\[(\\[?)(' . (implode('|', $names) ?: '(?!)') . ')(?![\\w-])([^\\]\\/]*(?:\\/(?!\\])[^\\]\\/]*)*?)(?:(\\/)\\]|\\](?!\\([^\\[]*+(?:\\[(?!\\/?\\2(?![\\w-]))[^\\[]*+)*+(?:\\[\\2|\\z))(?:([^\\[]*+(?:\\[(?!\\/\\2\\])[^\\[]*+)*+)\\[\\/\\2\\])?)(\\]?)';
     }
 
     /**

@@ -7,7 +7,9 @@
 - Fixed some headings having a duplicate or empty anchor ID, and headings that start with a number or non-ASCII letter losing their anchor on Craft 5.10.3 and earlier.
 - Fixed table of contents text including invisible hyphenation and line-break characters.
 - Fixed Markdown links and images being replaced by a shortcode when their text started with its name.
+- Fixed shortcodes not rendering inside square brackets that started with a lowercase word, or when their name contained numbers, hyphens, underscores or uppercase letters, or was shorter than three characters.
 - Fixed Markdown links around a shortcode not rendering.
+- Fixed the word “verbatim” being removed from links and other bracketed text that aren’t shortcodes.
 
 ## 6.0.11 - 2026-11-05
 
