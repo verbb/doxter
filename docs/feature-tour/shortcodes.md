@@ -81,10 +81,10 @@ Doxter purifies rendered HTML by default, but shortcode templates should still v
 
 ## Bio Shortcode
 
-You can combine shortcodes and reference tags to load content for a project-specific component. For example, a `bio` shortcode could accept a user reference:
+You can combine shortcodes and reference tags to load content for a project-specific component. For example, a `bio` shortcode could accept a user’s ID, which its template can use to fetch the user:
 
 ```text
-[bio user={user:123}/]
+[bio user={user:123:id}/]
 ```
 
 ```html
