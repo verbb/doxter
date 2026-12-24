@@ -217,7 +217,8 @@ class ReferenceTag extends BaseParser
         $this->_referenceExpansions++;
 
         try {
-            if (!isset($element->$attribute)) {
+            // An attribute that exists but has no value resolves to an empty string, not the URL
+            if (!isset($element->$attribute) && !$element->canGetProperty($attribute)) {
                 return (string)$element->getUrl();
             }
 
