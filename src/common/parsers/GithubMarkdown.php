@@ -16,9 +16,22 @@ class GithubMarkdown extends BaseGithubMarkdown
      */
     public $keepListStartNumber = true;
 
+    private array $_referenceLabels = [];
+
 
     // Protected Methods
     // =========================================================================
+
+    /**
+     * Collects the labels of link references before any links are read, as references are often defined at the end.
+     */
+    protected function prepareMarkers($text): void
+    {
+        preg_match_all('/^[ >\t]*\[(.+?)\]:/m', $text, $matches);
+        $this->_referenceLabels = array_flip(array_map($this->_normalizeLabel(...), $matches[1]));
+
+        parent::prepareMarkers($text);
+    }
 
     protected function identifyHtml($line, $lines, $current): bool
     {
@@ -146,6 +159,24 @@ class GithubMarkdown extends BaseGithubMarkdown
         return parent::parseInlineCode($text);
     }
 
+    /**
+     * The library reads `[a] [b](url)` as a reference link. Unless there's a reference with that name, leave the second part to be read as a link.
+     */
+    protected function parseLinkOrImage($markdown): array|false
+    {
+        $parts = parent::parseLinkOrImage($markdown);
+
+        if ($parts && $parts[4] !== null && !isset($this->_referenceLabels[$this->_normalizeLabel($parts[4])]) && preg_match('/^(\[((?>[^\]\[]+|(?1))*)\])[ \n]?(?=\[)/', $markdown, $matches)) {
+            $next = parent::parseLinkOrImage(substr($markdown, strlen($matches[0])));
+
+            if ($next && $next[4] === null) {
+                return [$matches[2], null, null, strlen($matches[1]), strtolower($matches[2])];
+            }
+        }
+
+        return $parts;
+    }
+
 
     // Private Methods
     // =========================================================================
@@ -196,6 +227,11 @@ class GithubMarkdown extends BaseGithubMarkdown
         }
 
         return $next === $current + 1 || preg_match('/^(?: {4}|\t)/', $lines[$next]) ? $next : null;
+    }
+
+    private function _normalizeLabel(string $label): string
+    {
+        return strtolower(preg_replace('/\s+/', ' ', $label));
     }
 
     private function _keepWithinCell(array $parsed, string $text): array
