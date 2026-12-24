@@ -15,6 +15,7 @@
 - Fixed some headings having a duplicate or empty anchor ID, and headings that start with a number or non-ASCII letter losing their anchor on Craft 5.10.3 and earlier.
 - Fixed the **Container Snippet** setting not applying to code blocks for languages with numbers or symbols in their name, such as `c++` or `html5`.
 - Fixed the Rainbow JS code block snippet not providing a language that Rainbow recognises. Select it again if you’re using the old one.
+- Fixed typography styles being skipped for a whole field when its content has text such as `R&D;`, or a stray closing tag.
 - Fixed typography styles adding accents to words, such as `ne` becoming `né` in French. Words typed without accents, such as `cafe`, now stay as they’re typed.
 - Fixed typography styles adding invisible characters to table of contents text, and to email and web addresses copied from the page. Hyphens in those addresses are also kept.
 - Fixed typography styles removing the space after a word ending in a slash or underscore, and after an image at the start of a paragraph, list item, heading or table cell.

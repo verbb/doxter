@@ -29,9 +29,12 @@ class Typography extends BaseParser
     {
         $source = SmartyPantsTypographer::defaultTransform($source);
 
+        // With parser errors ignored, the library drops a `<` that doesn't start a tag. Leave scripts, styles and comments alone.
+        $source = preg_replace('/(?:<(script|style|textarea|title)\b.*?<\/\1\s*>|<!--.*?-->)(*SKIP)(*FAIL)|<(?!\/?[a-z]|!|\?)/is', '&lt;', $source) ?? $source;
+
         $this->_typographer ??= new PHP_Typography();
 
-        $source = $this->_typographer->process_textnodes($source, $this->_applyFixes(...), $this->_getSettings($options));
+        $source = $this->_typographer->process_textnodes($source, $this->_applyFixes(...), $this->_getSettings($source, $options));
 
         // Safari can't draw an emoji such as 1️⃣ when its digit is in a `<span>` of its own
         $source = preg_replace('/<span class="numbers">(\d+)<\/span>(?=\x{FE0F}?\x{20E3})/u', '$1', $source) ?? $source;
@@ -43,9 +46,13 @@ class Typography extends BaseParser
     // Private Methods
     // =========================================================================
 
-    private function _getSettings(array $options): Settings
+    private function _getSettings(string $source, array $options): Settings
     {
         $settings = new Settings();
+
+        // An error in the HTML, such as `R&D;` or a stray closing tag, would otherwise skip typography for the whole source.
+        // After one of these tags, carrying on would lose the rest of the text or show its HTML.
+        $settings->set_ignore_parser_errors(!preg_match('/<\/?(?:html|head|body|title|textarea|plaintext|xmp|noembed|noframes)\b/i', $source));
 
         // This replaces words from a US English list, which are often right as typed in other languages and in names
         $settings->set_smart_diacritics(false);
