@@ -272,6 +272,10 @@ Doxter.prototype.configure = function (settings) {
         autoDownloadFontAwesome: false,
         spellChecker: false,
         nativeSpellcheck: !!settings.enableSpellChecker,
+        // Use the selected text as the image's description, as links do. SimpleMDE adds it to the URL.
+        insertTexts: {
+            image: ['![', '](#url#)'],
+        },
         // Preview and fullscreen controls are intentionally unavailable, so remove SimpleMDE's hidden keyboard entry points too.
         shortcuts: {
             toggleFullScreen: null,
