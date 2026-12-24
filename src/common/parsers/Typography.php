@@ -36,6 +36,9 @@ class Typography extends BaseParser
         $source = $this->_typographer->process_textnodes($source, $this->_applyFixes(...), $this->_getSettings($source, $options));
         $source = $this->_restoreDashes($source);
 
+        // The library lets a line break before a quote mark that follows a tag, even within a word such as `<b>Ann</b>'s`
+        $source = preg_replace('/(?<=[^\s>])((?:<[^>]*>)+)<span class="push-(single|double)"><\/span>\x{200B}<span class="pull-\2">([^<]*)<\/span>/u', '$1$3', $source) ?? $source;
+
         // Safari can't draw an emoji such as 1️⃣ when its digit is in a `<span>` of its own
         $source = preg_replace('/<span class="numbers">(\d+)<\/span>(?=\x{FE0F}?\x{20E3})/u', '$1', $source) ?? $source;
 

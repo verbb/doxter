@@ -22,6 +22,7 @@
 - Fixed typography styles removing the space after a word ending in a slash or underscore, and after an image at the start of a paragraph, list item, heading or table cell.
 - Fixed typography styles adding spaces inside a double dash, and between a dash and the punctuation after it.
 - Fixed typography styles using a closing quote mark at the start of quotations after a dash, slash or inverted punctuation mark.
+- Fixed the apostrophe in shortened years and in contractions after formatted text, such as `**You**'re`, and a line break being allowed before it in possessives such as `**Ann**'s`.
 - Fixed number emoji, such as 1️⃣, showing as a digit and an empty box in Safari.
 - Fixed typography hyphenation not working for languages with a region, such as `de-DE`.
 - Fixed `doxterTypography` ignoring the `addTypographyHyphenation` option and setting, and throwing an error on an empty field.
