@@ -4,7 +4,7 @@
 
 ### Fixed
 - Fixed hexadecimal character references typed into Doxter fields being converted to characters.
-- Fixed some headings having a duplicate or empty anchor ID.
+- Fixed some headings having a duplicate or empty anchor ID, and headings that start with a number or non-ASCII letter losing their anchor on Craft 5.10.3 and earlier.
 - Fixed Markdown links and images being replaced by a shortcode when their text started with its name.
 
 ## 6.0.11 - 2026-11-05

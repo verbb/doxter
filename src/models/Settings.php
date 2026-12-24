@@ -10,6 +10,8 @@ class Settings extends Model
 
     public const DEFAULT_PURIFIER_CONFIG = [
         'Attr.EnableID' => true,
+        // Craft only allows IDs like `2024-roadmap` by default from 5.10.4
+        'Attr.ID.HTML5' => true,
     ];
 
 

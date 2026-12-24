@@ -45,7 +45,7 @@ This setting is available only in `config/doxter.php` or as a per-call parsing o
 ::: reference
 ### `purifierConfig`
 
-**Type:** `array` · **Default:** `['Attr.EnableID' => true]`
+**Type:** `array` · **Default:** `['Attr.EnableID' => true, 'Attr.ID.HTML5' => true]`
 
 Configuration passed to Craft’s HTML purifier. Doxter enables HTML IDs so linkable headings continue to work. Add narrowly scoped allowances here when trusted shortcode templates need markup that the default purifier removes.
 
