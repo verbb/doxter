@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Fixed
+- Fixed Doxter content of `0` not being output.
 - Fixed hexadecimal character references typed into Doxter fields being converted to characters.
 - Fixed some headings having a duplicate or empty anchor ID, and headings that start with a number or non-ASCII letter losing their anchor on Craft 5.10.3 and earlier.
 - Fixed the **Container Snippet** setting not applying to code blocks for languages with numbers or symbols in their name, such as `c++` or `html5`.

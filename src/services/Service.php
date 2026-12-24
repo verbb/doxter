@@ -351,7 +351,7 @@ class Service extends Component
      */
     public function canBeSafelyParsed(mixed $source = null): bool
     {
-        if (empty($source)) {
+        if (empty($source) && $source !== '0') {
             return false;
         }
 

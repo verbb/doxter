@@ -49,7 +49,7 @@ class Shortcode extends Model
      */
     public function parseContent(): mixed
     {
-        if (empty($this->content)) {
+        if ($this->content === '') {
             return '';
         }
 
