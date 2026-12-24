@@ -11,6 +11,12 @@ class GithubMarkdown extends BaseGithubMarkdown
     // Protected Methods
     // =========================================================================
 
+    protected function identifyHtml($line, $lines, $current): bool
+    {
+        // HTML element names can't start with a digit
+        return !ctype_digit($line[1] ?? '') && parent::identifyHtml($line, $lines, $current);
+    }
+
     /**
      * Reports cell boundaries inside emphasis and strikethrough as well, so matches that cross one can be found.
      *
@@ -42,6 +48,30 @@ class GithubMarkdown extends BaseGithubMarkdown
     protected function parseStrike($markdown): array
     {
         return $this->_keepWithinCell(parent::parseStrike($markdown), $markdown);
+    }
+
+    /**
+     * @marker <
+     */
+    protected function parseLt($text): array
+    {
+        $parsed = parent::parseLt($text);
+
+        if ($parsed[0][0] === 'inlineHtml' && !preg_match('/^<(?:\/?[a-z]|!--)/i', $text)) {
+            return [['text', '&lt;'], 1];
+        }
+
+        return $parsed;
+    }
+
+    /**
+     * Encodes an escaped `<`, which would otherwise start an element in the published HTML.
+     *
+     * @marker \
+     */
+    protected function parseEscape($text): array
+    {
+        return str_starts_with($text, '\\<') ? [['text', '&lt;'], 2] : parent::parseEscape($text);
     }
 
 
