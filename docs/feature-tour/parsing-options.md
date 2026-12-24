@@ -1,5 +1,5 @@
 # Parsing Options
-Parsing options control how Doxter turns source text into HTML. Set shared defaults in the plugin configuration, choose field-specific behaviour when creating a field, or pass options for one rendering call. A per-call option is useful when the same content appears in more than one context.
+Parsing options control how Doxter turns source text into HTML. Set shared defaults in the plugin configuration, or pass options for one rendering call. Doxter fields don’t have parsing options of their own, so if one field needs different behaviour, pass the options where your template outputs it. A per-call option is also useful when the same content appears in more than one context.
 
 For example, a full article might need linkable headings, while a short preview should omit those anchors. The examples below disable heading anchors and shortcode parsing for the current rendering call.
 
