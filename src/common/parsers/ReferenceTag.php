@@ -1,6 +1,8 @@
 <?php
 namespace verbb\doxter\common\parsers;
 
+use verbb\doxter\fields\data\DoxterData;
+
 use Craft;
 use craft\base\ElementInterface;
 use craft\errors\SiteNotFoundException;
@@ -223,6 +225,11 @@ class ReferenceTag extends BaseParser
             }
 
             $value = $element->$attribute;
+
+            // Tags are resolved before Markdown, so use the other field's Markdown instead of its rendered HTML
+            if ($value instanceof DoxterData) {
+                $value = $value->getRaw();
+            }
 
             if (is_object($value) && !method_exists($value, '__toString')) {
                 throw new Exception('Object of class ' . get_class($value) . ' could not be converted to string');
