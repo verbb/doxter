@@ -73,6 +73,8 @@ Doxter.prototype.createSelectionModal = function (type, criteria, multiSelect) {
         criteria: criteria || {},
         // Open on the site being edited, which isn't always the control panel's current site
         defaultSiteId: this.config.siteId,
+        // Garnish focuses this when the modal closes, instead of the toolbar button
+        triggerElement: self.editor.codemirror.getInputField(),
         onSelect: function (elements) {
             var tags = self.createReferenceTags(type, elements);
 
