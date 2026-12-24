@@ -8,6 +8,9 @@ use Michelf\SmartyPantsTypographer;
 use PHP_Typography\PHP_Typography;
 use PHP_Typography\Settings;
 
+use DOMText;
+use Throwable;
+
 class Typography extends BaseParser
 {
     // Properties
@@ -28,7 +31,7 @@ class Typography extends BaseParser
 
         $this->_typographer ??= new PHP_Typography();
 
-        $source = $this->_typographer->process($source, $this->_getSettings($options));
+        $source = $this->_typographer->process_textnodes($source, $this->_applyFixes(...), $this->_getSettings($options));
 
         // Safari can't draw an emoji such as 1️⃣ when its digit is in a `<span>` of its own
         $source = preg_replace('/<span class="numbers">(\d+)<\/span>(?=\x{FE0F}?\x{20E3})/u', '$1', $source) ?? $source;
@@ -74,6 +77,24 @@ class Typography extends BaseParser
         }
 
         return $language;
+    }
+
+    private function _applyFixes(DOMText $node, Settings $settings, bool $isTitle): void
+    {
+        $text = $node->data;
+
+        // The library empties text it can't process, such as a word of 500 letters or digits, or throws an error. Leave that text as it was.
+        try {
+            $this->_typographer->get_registry()->apply_fixes($node, $settings, $isTitle, false);
+        } catch (Throwable $e) {
+            Craft::warning('Typography couldn’t be applied to some text: ' . $e->getMessage(), __METHOD__);
+
+            $node->data = $text;
+        }
+
+        if ($node->data === '') {
+            $node->data = $text;
+        }
     }
 
     /**

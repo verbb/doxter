@@ -7,6 +7,7 @@
 - Now requires `cebe/markdown` `1.2.0+`.
 
 ### Fixed
+- Fixed text disappearing, or an error being thrown, when typography styles are applied to a very long word, number or web address.
 - Fixed content not being formatted after a line such as `<18s are $5, >65s are free`, and text being removed after an escaped `\<`.
 - Fixed Doxter content of `0` not being output.
 - Fixed table columns being merged when more than one cell in a row has an asterisk or other formatting marker, such as a footnote marker.
