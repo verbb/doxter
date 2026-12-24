@@ -33,6 +33,7 @@
 - Fixed **Insert Image** adding the selected text to the image’s URL instead of its description.
 - Fixed the Bold and Italic buttons removing underscores and asterisks from links, reference tags and words in the selected text.
 - Fixed turning off bold or italic across several lines leaving asterisks behind.
+- Fixed the list and quote buttons adding a second marker to lines that already had one.
 - Fixed pressing F11 in the editor opening a broken fullscreen view.
 - Fixed the Tab key doing nothing when a field’s **Tab Size** was left blank.
 - Fixed a new field’s **Enabled Toolbar Icons** being reset when it failed to save.
