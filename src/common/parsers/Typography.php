@@ -57,6 +57,11 @@ class Typography extends BaseParser
         // This replaces words from a US English list, which are often right as typed in other languages and in names
         $settings->set_smart_diacritics(false);
 
+        // A dash with spaces around it separates the numbers in right-to-left text, so `050-1234567` would read as `1234567 – 050`
+        if (Craft::$app->getI18n()->getLocaleById(Craft::$app->language)->getOrientation() === 'rtl') {
+            $settings->set_smart_dashes(false);
+        }
+
         // Collapsing spaces also removes the one after a trailing slash or underscore, or an image that starts a block. Browsers collapse repeated spaces anyway.
         $settings->set_space_collapse(false);
         $settings->set_hyphenation($options['addTypographyHyphenation'] ?? true);

@@ -18,6 +18,7 @@
 - Fixed typography styles being skipped for a whole field when its content has text such as `R&D;`, or a stray closing tag.
 - Fixed typography styles adding accents to words, such as `ne` becoming `né` in French. Words typed without accents, such as `cafe`, now stay as they’re typed.
 - Fixed typography styles adding invisible characters to table of contents text, and to email and web addresses copied from the page. Hyphens in those addresses are also kept.
+- Fixed phone numbers and other hyphenated numbers being shown in the wrong order on right-to-left sites.
 - Fixed typography styles removing the space after a word ending in a slash or underscore, and after an image at the start of a paragraph, list item, heading or table cell.
 - Fixed number emoji, such as 1️⃣, showing as a digit and an empty box in Safari.
 - Fixed typography hyphenation not working for languages with a region, such as `de-DE`.
