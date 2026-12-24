@@ -108,7 +108,8 @@ class Doxter extends Field
     {
         $value = $this->normalizeValue($value, $element)->getRaw();
 
-        return StringHelper::encodeMb4($value);
+        // Store nothing for a blank value, as Craft's own text fields do. Before 5.8.22, `:empty:` only matches `null`.
+        return $value === '' ? null : StringHelper::encodeMb4($value);
     }
 
 
