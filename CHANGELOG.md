@@ -4,9 +4,11 @@
 
 ### Changed
 - Improved the performance of templates that use a Doxter field more than once, by rendering its content only once.
+- Now requires `cebe/markdown` `1.2.0+`.
 
 ### Fixed
 - Fixed Doxter content of `0` not being output.
+- Fixed table columns being merged when more than one cell in a row has an asterisk or other formatting marker, such as a footnote marker.
 - Fixed hexadecimal character references typed into Doxter fields being converted to characters.
 - Fixed some headings having a duplicate or empty anchor ID, and headings that start with a number or non-ASCII letter losing their anchor on Craft 5.10.3 and earlier.
 - Fixed the **Container Snippet** setting not applying to code blocks for languages with numbers or symbols in their name, such as `c++` or `html5`.

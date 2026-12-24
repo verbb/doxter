@@ -1,7 +1,6 @@
 <?php
 namespace verbb\doxter\common\parsers;
 
-use cebe\markdown\GithubMarkdown;
 use cebe\markdown\Parser;
 
 class Markdown extends BaseParser

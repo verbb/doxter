@@ -30,6 +30,7 @@
     ],
     "require": {
         "php": "^8.2",
+        "cebe/markdown": "^1.2.0",
         "craftcms/cms": "^5.0.0",
         "michelf/php-smartypants": "^1.8",
         "mundschenk-at/php-typography": "^6.3",
