@@ -37,6 +37,7 @@
 - Fixed the list and quote buttons adding a second marker to lines that already had one.
 - Fixed pressing F11 in the editor opening a broken fullscreen view.
 - Fixed the Tab key doing nothing when a field’s **Tab Size** was left blank.
+- Fixed Doxter fields having no accessible name, and their label not focusing the editor.
 - Fixed a new field’s **Enabled Toolbar Icons** being reset when it failed to save.
 - Fixed toolbar icons that were disabled in Doxter 3 being enabled again after upgrading.
 

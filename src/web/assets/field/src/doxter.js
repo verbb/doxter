@@ -355,11 +355,32 @@ Doxter.prototype.openLivePreviewCallback = function () {
 };
 
 /**
+ * Connects the field's label to the editor, as SimpleMDE hides the input the label belongs to
+ */
+Doxter.prototype.connectLabel = function () {
+    var codemirror = this.editor.codemirror;
+    var label = this.config.element.labels[0];
+
+    if (!label) {
+        return;
+    }
+
+    if (label.id) {
+        codemirror.getInputField().setAttribute('aria-labelledby', label.id);
+    }
+
+    label.addEventListener('click', function () {
+        codemirror.focus();
+    });
+};
+
+/**
  * Render Doxter in all its beauty
  */
 Doxter.prototype.render = function () {
     this.editor = new SimpleMDE(this.config);
     this.setNativeSpellcheck();
+    this.connectLabel();
     /*
         Refresh the editor when switching between tabs on the content-editor.
          More info: https://github.com/selvinortiz/craft-plugin-doxter/issues/14
