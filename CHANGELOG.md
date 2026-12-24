@@ -10,6 +10,7 @@
 - Fixed shortcodes not rendering inside square brackets that started with a lowercase word, or when their name contained numbers, hyphens, underscores or uppercase letters, or was shorter than three characters.
 - Fixed Markdown links around a shortcode not rendering.
 - Fixed the word “verbatim” being removed from links and other bracketed text that aren’t shortcodes.
+- Fixed the starter audio and video shortcode templates showing their markup when used on the same line as text.
 
 ## 6.0.11 - 2026-11-05
 
