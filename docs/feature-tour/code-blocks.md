@@ -31,7 +31,7 @@ Here are a few _code block template string_ examples for the syntax highlighters
 <pre><code class="{languageClass}">{sourceCode}</code></pre>
 
 <!-- RainbowJS -->
-<pre><code data-language="{languageClass}">{sourceCode}</code></pre>
+<pre><code class="language-{languageClass}">{sourceCode}</code></pre>
 
 <!-- PrismJS -->
 <pre><code class="language-{languageClass}">{sourceCode}</code></pre>
