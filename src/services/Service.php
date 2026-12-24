@@ -157,10 +157,16 @@ class Service extends Component
             return null;
         }
 
-        $md = YamlFrontMatter::parse($source);
+        $matter = [];
 
-        return array_merge($md->matter(), [
-            'body' => $this->parse($md->body(), $options),
+        // The front matter parser splits on every `---` line, so only pass it the opening block and keep the body as written
+        if (preg_match('/\A(?:\xEF\xBB\xBF)?\s*---[ \t]*\R(.*?)^[ \t]?---[ \t]*(?:\R|\z)/ms', $source, $matches)) {
+            $matter = YamlFrontMatter::parse("---\n{$matches[1]}\n---\n")->matter();
+            $source = substr($source, strlen($matches[0]));
+        }
+
+        return array_merge($matter, [
+            'body' => $this->parse($source, $options),
         ]);
     }
 

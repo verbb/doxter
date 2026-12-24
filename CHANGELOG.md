@@ -11,6 +11,7 @@
 - Fixed Markdown links around a shortcode not rendering.
 - Fixed the word “verbatim” being removed from links and other bracketed text that aren’t shortcodes.
 - Fixed the starter audio and video shortcode templates showing their markup when used on the same line as text.
+- Fixed `doxterFile` changing headings and code samples that contained a `---` line, and losing the start of some files without front matter on older versions of `spatie/yaml-front-matter`.
 
 ## 6.0.11 - 2026-11-05
 
