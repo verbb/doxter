@@ -41,6 +41,8 @@ class Typography extends BaseParser
     {
         $settings = new Settings();
 
+        // Collapsing spaces also removes the one after a trailing slash or underscore, or an image that starts a block. Browsers collapse repeated spaces anyway.
+        $settings->set_space_collapse(false);
         $settings->set_hyphenation($options['addTypographyHyphenation'] ?? true);
         $settings->set_hyphenation_language($this->_getHyphenationLanguage(Craft::$app->language));
 
