@@ -28,6 +28,7 @@
 - Fixed phone numbers and other hyphenated numbers being shown in the wrong order on right-to-left sites.
 - Fixed typography styles removing the space after a word ending in a slash or underscore, and after an image at the start of a paragraph, list item, heading or table cell.
 - Fixed typography styles adding spaces inside a double dash, and between a dash and the punctuation after it.
+- Fixed three hyphens becoming an em dash followed by a hyphen with typography styles, instead of one em dash.
 - Fixed typography styles using a closing quote mark at the start of quotations after a dash, slash or inverted punctuation mark.
 - Fixed the apostrophe in shortened years and in contractions after formatted text, such as `**You**'re`, and a line break being allowed before it in possessives such as `**Ann**'s`.
 - Fixed number emoji, such as 1️⃣, showing as a digit and an empty box in Safari.

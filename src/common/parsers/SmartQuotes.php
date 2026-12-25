@@ -4,7 +4,7 @@ namespace verbb\doxter\common\parsers;
 use Michelf\SmartyPantsTypographer;
 
 /**
- * Settles the straight quotes that the library turns the wrong way, and leaves the rest to it.
+ * Settles the straight quotes and hyphens that the library gets wrong, and leaves the rest to it.
  */
 class SmartQuotes extends SmartyPantsTypographer
 {
@@ -25,6 +25,12 @@ class SmartQuotes extends SmartyPantsTypographer
 
     // Protected Methods
     // =========================================================================
+
+    protected function educateDashes($_): string
+    {
+        // Three hyphens are an em dash too, but the library only replaces the first two
+        return parent::educateDashes(preg_replace('/(?<!-)---(?!-)/', '--', $_));
+    }
 
     protected function educateQuotes($_): string
     {
