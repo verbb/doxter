@@ -9,6 +9,8 @@ Here are a few of the styles that Doxter applies to your content:
 - Comma-style quotes into their curly equivalent.
 - Replace existing spaces with non-break where appropriate
 
+Put a space inside each pair of guillemets, such as `<< Bonjour >>`. Without the spaces, `<Bonjour>` looks like an HTML tag and the word is removed.
+
 In Chinese and Japanese, type curly quotes, such as `“你好”`. Straight quotes often turn the wrong way there, because quotations don’t have spaces around them.
 
 ## Usage
