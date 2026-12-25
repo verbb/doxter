@@ -150,11 +150,16 @@ class Doxter extends Field
 
     public function normalizeValue(mixed $value, ?ElementInterface $element = null): mixed
     {
-        if ($value instanceof DoxterData) {
-            return $value;
+        if (!$value instanceof DoxterData) {
+            $value = new DoxterData(StringHelper::toString($value, "\n"));
         }
 
-        return new DoxterData(StringHelper::toString($value, "\n"));
+        // Reference tags use the element's site. Users and other elements that aren't in a site of their own use the current one.
+        if ($element?->siteId && $element::isLocalized() && str_contains($value->getRaw(), '{')) {
+            return $value->forElement($element);
+        }
+
+        return $value;
     }
 
     public function serializeValue(mixed $value, ?ElementInterface $element = null): mixed

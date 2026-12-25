@@ -4,6 +4,10 @@ namespace verbb\doxter\fields\data;
 use verbb\doxter\Doxter;
 
 use Craft;
+use craft\base\ElementInterface;
+use craft\base\NestedElementInterface;
+use craft\db\Query;
+use craft\db\Table;
 
 use ArrayObject;
 use stdClass;
@@ -20,6 +24,8 @@ class DoxterData extends Markup
     protected ?string $raw = null;
 
     private static ?WeakMap $_renders = null;
+    private static ?WeakMap $_sources = null;
+    private static array $_localizedOwners = [];
 
     private ?stdClass $_key = null;
 
@@ -61,6 +67,38 @@ class DoxterData extends Markup
     }
 
     /**
+     * Returns the ID of the site to use for reference tags that don't name one, or `null` for the current site
+     */
+    public function getSiteId(): ?int
+    {
+        [$siteId, $ownerId] = self::$_sources[$this->_key] ?? [null, null];
+
+        return $ownerId === null || self::_isOwnerLocalized($ownerId) ? $siteId : null;
+    }
+
+    /**
+     * Returns this value, or a copy of it when it was for another element or site
+     */
+    public function forElement(ElementInterface $element): self
+    {
+        // The owner is only looked up if it's needed, when the content is rendered
+        $source = [$element->siteId, $element instanceof NestedElementInterface ? $element->getOwnerId() : null];
+
+        if ((self::$_sources[$this->_key] ?? null) === $source) {
+            return $this;
+        }
+
+        $value = clone $this;
+        $value->_key = new stdClass();
+
+        // This is kept outside the value, as rendered HTML is, so that two values with the same content are equal
+        self::$_sources ??= new WeakMap();
+        self::$_sources[$value->_key] = $source;
+
+        return $value;
+    }
+
+    /**
      * Returns the field type text (markdown source)
      *
      * @return string
@@ -98,6 +136,28 @@ class DoxterData extends Markup
     // =========================================================================
 
     /**
+     * Returns whether an element that has others inside it, and any elements it's inside itself, have content for each site
+     */
+    private static function _isOwnerLocalized(int $ownerId): bool
+    {
+        if (!isset(self::$_localizedOwners[$ownerId])) {
+            // Loading the owner would be slower, and can fail when it isn't in the same site
+            $owner = (new Query())
+                ->select(['elements.type', 'owners.ownerId'])
+                ->from(['elements' => Table::ELEMENTS])
+                ->leftJoin(['owners' => Table::ELEMENTS_OWNERS], '[[owners.elementId]] = [[elements.id]]')
+                ->where(['elements.id' => $ownerId])
+                ->one();
+
+            self::$_localizedOwners[$ownerId] = !$owner
+                || ((!is_subclass_of($owner['type'], ElementInterface::class) || $owner['type']::isLocalized())
+                    && (!$owner['ownerId'] || self::_isOwnerLocalized((int)$owner['ownerId'])));
+        }
+
+        return self::$_localizedOwners[$ownerId];
+    }
+
+    /**
      * Returns the field type html (parsed output)
      *
      * @param array $options Parsing options if any
@@ -108,6 +168,7 @@ class DoxterData extends Markup
     {
         $templateMode = Craft::$app->getView()->getTemplateMode();
         $language = Craft::$app->language;
+        $currentSiteId = Craft::$app->getSites()->getCurrentSite()->id;
 
         // Rendered HTML is kept outside the value, so that two values with the same content are equal
         self::$_renders ??= new WeakMap();
@@ -115,18 +176,18 @@ class DoxterData extends Markup
 
         // Template mode is part of the identity so site-rendered shortcodes never leak into CP output.
         foreach ($renders as $render) {
-            if ($render->templateMode === $templateMode && $render->language === $language && $render->options === $options) {
+            if ($render->templateMode === $templateMode && $render->language === $language && $render->currentSiteId === $currentSiteId && $render->options === $options) {
                 return $render->html;
             }
         }
 
         // Publish a neutral value before invoking extensible parsing so the same value cannot re-enter uncached.
         $html = new Markup('', Craft::$app->charset);
-        $render = (object)compact('templateMode', 'language', 'options', 'html');
+        $render = (object)compact('templateMode', 'language', 'currentSiteId', 'options', 'html');
         $renders->append($render);
 
         try {
-            return $render->html = Doxter::$plugin->getService()->parse($this->raw, $options);
+            return $render->html = Doxter::$plugin->getService()->parse($this->raw, $options + ['siteId' => $this->getSiteId()]);
         } catch (Throwable $e) {
             $renders->exchangeArray(array_filter($renders->getArrayCopy(), static fn(object $item): bool => $item !== $render));
 

@@ -60,7 +60,7 @@ class ReferenceTag extends BaseParser
         $this->_parseLevel++;
 
         try {
-            return $this->_parseRefs($source);
+            return $this->_parseRefs($source, $options['siteId'] ?? null);
         } finally {
             $this->_parseLevel--;
 
@@ -77,8 +77,10 @@ class ReferenceTag extends BaseParser
 
     /**
      * Mirrors Craft's reference resolver while retaining control of recursive expansion.
+     *
+     * Tags that don't name a site use the default one, and then the current site if the element isn't there.
      */
-    private function _parseRefs(string $source): string
+    private function _parseRefs(string $source, ?int $defaultSiteId = null): string
     {
         if (!StringHelper::contains($source, '{')) {
             return $source;
@@ -133,6 +135,8 @@ class ReferenceTag extends BaseParser
 
                         $siteId = $site->id;
                     }
+                } else {
+                    $siteId = '*';
                 }
 
                 $refType = is_numeric($ref) ? 'id' : 'ref';
@@ -157,24 +161,13 @@ class ReferenceTag extends BaseParser
             foreach ($siteTokens as $elementType => $tokensByType) {
                 foreach ($tokensByType as $refType => $tokensByName) {
                     $refNames = array_keys($tokensByName);
-                    $elementQuery = $elementsService->createElementQuery($elementType)
-                        ->siteId($siteId)
-                        ->status(null);
+                    $elements = $this->_findElements($elementType, $refType, $refNames, $siteId === '*' ? $defaultSiteId : $siteId);
 
-                    if ($refType === 'id') {
-                        $elementQuery->id($refNames);
-                    } else {
-                        $elementQuery->ref($refNames);
-                    }
+                    if ($siteId === '*' && $defaultSiteId !== null) {
+                        $missing = array_values(array_diff($refNames, array_keys($elements)));
 
-                    $elements = [];
-
-                    foreach ($elementQuery->all() as $element) {
-                        $ref = $refType === 'id' ? $element->id : $element->getRef();
-                        $elements[$ref] = $element;
-
-                        if ($refType === 'ref' && ($slash = strrpos($ref, '/')) !== false) {
-                            $elements[substr($ref, $slash + 1)] ??= $element;
+                        if ($missing) {
+                            $elements += $this->_findElements($elementType, $refType, $missing, null);
                         }
                     }
 
@@ -183,7 +176,7 @@ class ReferenceTag extends BaseParser
 
                         foreach ($tokens as [$token, $attribute, $fallback]) {
                             $search[] = $token;
-                            $replace[] = $this->_referenceReplacement($element, $attribute, $fallback);
+                            $replace[] = $this->_referenceReplacement($element, $attribute, $fallback, $defaultSiteId);
                         }
                     }
                 }
@@ -193,7 +186,36 @@ class ReferenceTag extends BaseParser
         return str_replace($search, $replace, $source);
     }
 
-    private function _referenceReplacement(?ElementInterface $element, ?string $attribute, string $fallback): string
+    /**
+     * Returns the elements that were found in a site, or the current site, indexed by their ID or by each way they can be referenced.
+     */
+    private function _findElements(string $elementType, string $refType, array $refNames, ?int $siteId): array
+    {
+        $elementQuery = Craft::$app->getElements()->createElementQuery($elementType)
+            ->siteId($siteId)
+            ->status(null);
+
+        if ($refType === 'id') {
+            $elementQuery->id($refNames);
+        } else {
+            $elementQuery->ref($refNames);
+        }
+
+        $elements = [];
+
+        foreach ($elementQuery->all() as $element) {
+            $ref = $refType === 'id' ? $element->id : $element->getRef();
+            $elements[$ref] = $element;
+
+            if ($refType === 'ref' && ($slash = strrpos($ref, '/')) !== false) {
+                $elements[substr($ref, $slash + 1)] ??= $element;
+            }
+        }
+
+        return $elements;
+    }
+
+    private function _referenceReplacement(?ElementInterface $element, ?string $attribute, string $fallback, ?int $defaultSiteId): string
     {
         if ($element === null) {
             return $fallback;
@@ -229,6 +251,7 @@ class ReferenceTag extends BaseParser
 
             // Tags are resolved before Markdown, so use the other field's Markdown instead of its rendered HTML
             if ($value instanceof DoxterData) {
+                $defaultSiteId = $value->getSiteId() ?? $defaultSiteId;
                 $value = $value->getRaw();
             }
 
@@ -236,7 +259,7 @@ class ReferenceTag extends BaseParser
                 throw new Exception('Object of class ' . get_class($value) . ' could not be converted to string');
             }
 
-            return $this->_parseRefs((string)$value);
+            return $this->_parseRefs((string)$value, $defaultSiteId);
         } catch (Throwable $e) {
             Craft::error('An exception was thrown when parsing a Doxter reference tag: ' . $e->getMessage(), __METHOD__);
 
