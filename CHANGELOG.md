@@ -33,6 +33,7 @@
 - Fixed the apostrophe in shortened years and in contractions after formatted text, such as `**You**'re`, and a line break being allowed before it in possessives such as `**Ann**'s`.
 - Fixed number emoji, such as 1️⃣, showing as a digit and an empty box in Safari.
 - Fixed typography hyphenation not working for languages with a region, such as `de-DE`.
+- Fixed typography hyphenation not working for `en` and regions such as `en-AU`. `en` and `en-CA` are hyphenated as US English, and other regions as British English.
 - Fixed `doxterTypography` ignoring the `addTypographyHyphenation` option and setting, and throwing an error on an empty field.
 - Fixed Markdown links and images being replaced by a shortcode when their text started with its name.
 - Fixed shortcodes not rendering inside square brackets that started with a lowercase word, or when their name contained numbers, hyphens, underscores or uppercase letters, or was shorter than three characters.

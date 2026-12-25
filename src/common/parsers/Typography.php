@@ -75,6 +75,11 @@ class Typography extends BaseParser
 
     private function _getHyphenationLanguage(string $language): string
     {
+        // English only has patterns for the US and UK
+        if (in_array($language, ['en', 'en-CA'], true)) {
+            return 'en-US';
+        }
+
         if (!str_contains($language, '-')) {
             return $language;
         }
@@ -91,7 +96,7 @@ class Typography extends BaseParser
             }
         }
 
-        return $language;
+        return str_starts_with($language, 'en-') ? 'en-GB' : $language;
     }
 
     private function _applyFixes(DOMText $node, Settings $settings, bool $isTitle): void
