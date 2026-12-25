@@ -192,6 +192,10 @@ class Doxter extends Field
     protected function searchKeywords(mixed $value, ElementInterface $element): string
     {
         $value = is_string($value) ? $value : $value->getRaw();
+
+        // Craft removes HTML tags from keywords, along with everything after a `<` that's never closed, such as `<?php` or `<5`
+        $value = preg_replace('/<(?!\s|\/?[a-z][a-z0-9-]*+(?:[\s\/](?:[^<>"\']|"[^"]*"|\'[^\']*\')*+)?>|!--.*?-->)/is', '< ', $value) ?? $value;
+
         $keywords = parent::searchKeywords($value, $element);
 
         return StringHelper::encodeMb4($keywords);

@@ -52,6 +52,7 @@
 - Fixed shortcodes not being rendered in GraphQL results from GraphiQL, which could then be cached for the public API.
 - Fixed emoji in Doxter fields being stored as HTML entities when the database supports them. Existing content updates when the field is next changed, or when its element is resaved.
 - Fixed `:empty:` and `:notempty:` queries for blank Doxter fields on Craft 5.8.21 and earlier.
+- Fixed text after `<?php`, or after a `<` that isn’t part of an HTML tag, being left out of search. Existing content is included when its element is next saved.
 - Fixed required Doxter fields being able to be saved blank.
 - Fixed Doxter fields in collapsed Matrix blocks looking empty when the block is expanded.
 - Fixed the editor’s cursor going behind the toolbar, or Craft’s headers and footers, when moving through a long field.
