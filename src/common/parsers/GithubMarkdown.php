@@ -8,6 +8,12 @@ use cebe\markdown\GithubMarkdown as BaseGithubMarkdown;
  */
 class GithubMarkdown extends BaseGithubMarkdown
 {
+    // Constants
+    // =========================================================================
+
+    private const QUOTE_WITHOUT_SPACE = '/^>(?=[^ \t=])(?!(?:[-.$]|€|£|¥)?\d)/';
+
+
     // Properties
     // =========================================================================
 
@@ -17,6 +23,7 @@ class GithubMarkdown extends BaseGithubMarkdown
     public $keepListStartNumber = true;
 
     private array $_referenceLabels = [];
+    private ?array $_itemTextAfter = null;
 
 
     // Protected Methods
@@ -88,12 +95,47 @@ class GithubMarkdown extends BaseGithubMarkdown
     }
 
     /**
+     * Accepts `>text` as well as `> text`, but only at the start of the content or after a blank line, and not for text such as `>5`, `>$50` and `>=18`.
+     */
+    protected function identifyQuote($line, $lines = [], $current = 0): bool
+    {
+        if (parent::identifyQuote($line)) {
+            return true;
+        }
+
+        return isset($lines[$current])
+            && trim($lines[$current - 1] ?? '') === ''
+            && preg_match(self::QUOTE_WITHOUT_SPACE, $line)
+            && $lines !== $this->_itemTextAfter;
+    }
+
+    /**
+     * The library checks each line of a list item as if it were the first, so keep track of the lines that follow text.
+     */
+    protected function detectLineType($lines, $current): string
+    {
+        $type = parent::detectLineType($lines, $current);
+        $this->_itemTextAfter = $current === 0 && $type === 'paragraph' ? array_slice($lines, 1) : null;
+
+        return $type;
+    }
+
+    protected function parseBlocks($lines): array
+    {
+        $this->_itemTextAfter = null;
+        $blocks = parent::parseBlocks($lines);
+        $this->_itemTextAfter = null;
+
+        return $blocks;
+    }
+
+    /**
      * Drops the `>` from `>text` lines inside a quote, which the library only does for `> text`. Leaves `>5`, `>$50` and `>=18` alone.
      */
     protected function consumeQuote($lines, $current): array
     {
         for ($i = $current; isset($lines[$i]) && ltrim($lines[$i]) !== ''; $i++) {
-            $lines[$i] = preg_replace('/^>(?=[^ \t=])(?!(?:[-.$]|€|£|¥)?\d)/', '> ', $lines[$i]);
+            $lines[$i] = preg_replace(self::QUOTE_WITHOUT_SPACE, '> ', $lines[$i]);
         }
 
         return parent::consumeQuote($lines, $current);
