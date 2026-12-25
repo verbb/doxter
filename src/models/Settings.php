@@ -79,17 +79,4 @@ class Settings extends Model
 
         return $this->shortcodes['tags'];
     }
-
-
-    // Protected Methods
-    // =========================================================================
-
-    protected function defineRules(): array
-    {
-        $rules = parent::defineRules();
-
-        $rules[] = [['codeBlockSnippet'], 'required'];
-
-        return $rules;
-    }
 }

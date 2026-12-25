@@ -64,6 +64,7 @@
 - Fixed a new field’s **Enabled Toolbar Icons** being reset when it failed to save.
 - Fixed toolbar icons that were disabled in Doxter 3 being enabled again after upgrading.
 - Fixed the plugin settings page not saying when a setting is overridden by `config/doxter.php`.
+- Fixed the plugin settings not saving when **Container Snippet** is blank. It’s now optional.
 
 ## 6.0.11 - 2026-11-05
 
