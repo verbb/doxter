@@ -29,7 +29,7 @@ Maps shortcode names to site template paths. Template paths are relative to the 
 
 **Type:** `string` · **Default:** `''`
 
-Text to wrap code blocks for syntax highlighting.
+The markup to use for fenced code blocks that have a language identifier, with `{languageClass}` and `{sourceCode}` as placeholders. Leave it empty to keep the default markup. See [Custom Block Template String](docs:feature-tour/code-blocks#custom-block-template-string) for examples.
 :::
 
 ::: reference

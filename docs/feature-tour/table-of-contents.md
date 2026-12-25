@@ -22,6 +22,18 @@ Here is a quick example of how you could use the generated table of contents for
 {% endset %}
 ```
 
+Only headings with an anchor are included, so the [`addHeaderAnchorsTo`](docs:get-started/configuration#addheaderanchorsto) setting decides which levels appear. If you pass [parsing options](docs:feature-tour/parsing-options) when you render the field, pass the same ones to `toc`, so that the links match the headings on the page:
+
+```twig
+{% set options = {
+    addHeaderAnchorsTo: ['h2', 'h3', 'h4'],
+} %}
+
+{% set tableOfContents = entry.doxterFieldHandle.toc(options) %}
+
+{{ entry.doxterFieldHandle.html(options) }}
+```
+
 ## TOC Model
 Each item in the table of contents is an instance of `TocModel`.
 

@@ -22,7 +22,9 @@ echo $greeting;
 ````
 
 ## Custom Block Template String
-Since different syntax highlighters require slightly different markup in order to work, Doxter provides a way for you to define exactly how your code should be rendered. This is done by allowing you to define a _code block template string_ that uses the placeholders `{languageClass}` and `{sourceCode}`.
+Since different syntax highlighters require slightly different markup in order to work, Doxter provides a way for you to define how fenced code blocks with a language identifier are rendered. This is done by allowing you to define a _code block template string_ that uses the placeholders `{languageClass}` and `{sourceCode}`.
+
+The template string isn’t used for standard code blocks, or for fenced code blocks without a language identifier. Those are always output as `<pre><code>`.
 
 Here are a few _code block template string_ examples for the syntax highlighters I use most often. Prism is currently my favorite 👍
 

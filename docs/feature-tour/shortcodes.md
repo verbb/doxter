@@ -2,7 +2,7 @@
 
 Shortcodes let content editors insert project-specific components without writing their HTML. You map each shortcode name to a site template, and Doxter passes that template the shortcode’s parameters, content and `ShortcodeModel` when the field is rendered.
 
-Inside a shortcode template, read editor-supplied parameters from `shortcode.params` and enclosed content from `shortcode.content`. Treat every parameter as editor-authored data: escape it for its output context and use an allow-list whenever it selects an HTML element, attribute name or other structural value.
+Inside a shortcode template, read editor-supplied parameters from `shortcode.params` and enclosed content from `shortcode.content`. When several shortcodes share a template, `shortcode.name` is the one the editor typed. Treat every parameter as editor-authored data: escape it for its output context and use an allow-list whenever it selects an HTML element, attribute name or other structural value.
 
 ```twig
 {% set src = shortcode.params.src ?? '' %}
@@ -48,20 +48,18 @@ A shortcode’s output becomes part of the Markdown around it before that’s pa
 This shortcode creates a fluid image from a plain image source URL or from an asset.
 
 ```text
-[image src=/path/to/img.jpg fluid/]
+[image src=/path/to/img.jpg class=fluid wrapper=figure/]
 
 - or -
 
-[image src={asset:123:url} fluid/]
+[image src={asset:123:url} class=fluid wrapper=figure/]
 ```
 
 ```html
-<figure class="image">
-    <img src="/path/to/img.jpg" alt="" class="fluid" />
-</figure>
+<figure><img src="/path/to/img.jpg" alt="" class="fluid" /></figure>
 ```
 
-The editor stores the compact tag. The mapped template controls the resulting figure and image markup.
+The editor stores the compact tag, and the mapped template controls the resulting markup. This output comes from the bundled image starter template. It also accepts an `alt` parameter, and `wrapper` can be `figure`, `div` or `p`. Without a `wrapper`, it outputs the image on its own.
 
 ## Video Shortcode
 
@@ -125,6 +123,16 @@ A parameter can’t contain its own quote mark or a `]`. Reference tags are repl
 
 The `bio` example does not have a bundled starter template. Create the card template in your project and map the `bio` tag to it.
 
+## Shortcodes Inside a Shortcode
+
+Shortcodes between a block shortcode’s tags stay as text in `shortcode.content`. Use `shortcode.parseContent()` to render them. For example, this template lets editors put an image shortcode inside a `note` shortcode:
+
+```twig
+<div class="note">{{ shortcode.parseContent()|raw }}</div>
+```
+
+The `raw` filter is needed because the result contains HTML. Doxter still [purifies](docs:get-started/configuration#allowunsafehtml) the finished page content by default.
+
 ## Markdown Inside a Shortcode
 
 To let editors use Markdown between a block shortcode’s tags, render the content in the shortcode’s template with Craft’s `md` filter. `parseContent` also renders any shortcodes inside it.
@@ -142,6 +150,15 @@ The page’s own settings for headings, code blocks and typography are applied t
 Doxter includes starter templates for audio, image and video shortcodes under the package’s `src/templates/_shortcodes` directory. They are examples and are not exposed automatically as site templates. Copy the templates you want to use into `<project>/templates/_doxter/shortcodes`, then add the corresponding mappings to `<project>/config/doxter.php` as shown below.
 
 After copying, render a page containing one of the mapped tags. The component should appear on the page. If the original shortcode text remains, check that the destination filename matches the mapping and that the template exists under the project’s `templates` directory.
+
+The audio and video templates output iframes, which Doxter removes by default, leaving an empty `doxter-audio` or `doxter-video` element on the page. To allow the players in both templates, add their addresses to [`purifierConfig`](docs:get-started/configuration#purifierconfig) in `<project>/config/doxter.php`:
+
+```php
+'purifierConfig' => [
+    'HTML.SafeIframe' => true,
+    'URI.SafeIframeRegexp' => '%^https://(player\.vimeo\.com/video/|youtube\.com/embed/|w\.soundcloud\.com/player/)%',
+],
+```
 
 ## Add Your Own Shortcodes
 
