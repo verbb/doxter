@@ -6,6 +6,7 @@
 - Improved the performance of templates that use a Doxter field more than once, by rendering its content only once.
 - Now requires `cebe/markdown` `1.2.0+`.
 - The **Enable Spell Checker** field setting now says that it only works in some mobile browsers.
+- Typography styles no longer turn text such as `24/7` and `1/2` into fractions, or `(c)`, `(r)` and `(tm)` into ©, ® and ™. Type the symbol itself, such as `½` or `©`, if you rely on this.
 
 ### Fixed
 - Fixed text disappearing, or an error being thrown, when typography styles are applied to a very long word, number or web address.
