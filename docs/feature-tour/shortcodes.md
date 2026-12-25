@@ -37,6 +37,12 @@ This block tag supplies a quotation and an `author` parameter:
 
 The `quote` example is illustrative. Create and map a project template for it before using the tag.
 
+A shortcode’s output becomes part of the Markdown around it before that’s parsed. If an inline shortcode’s template starts or ends with a line break, it can split a heading, table row or sentence in two. Most code editors add a line break to the end of a file, so finish the template with a Twig tag or comment, as Twig removes a line break that comes straight after one:
+
+```twig
+<i class="icon icon-{{ shortcode.params.name ?? 'star' }}"></i>{# end #}
+```
+
 ## Image Shortcode
 
 This shortcode creates a fluid image from a plain image source URL or from an asset.
