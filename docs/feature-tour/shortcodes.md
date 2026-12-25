@@ -71,8 +71,6 @@ The bundled video starter template supports Vimeo and YouTube tags. This example
     height="315"
     src="https://player.vimeo.com/video/213152344..."
     frameborder="0"
-    webkitallowfullscreen
-    mozallowfullscreen
     allowfullscreen>
 </iframe>
 ```

@@ -49,7 +49,7 @@ This setting is available only in `config/doxter.php` or as a per-call parsing o
 
 Configuration passed to Craft’s HTML purifier. Doxter enables HTML IDs so linkable headings continue to work. Add narrowly scoped allowances here when trusted shortcode templates need markup that the default purifier removes.
 
-For example, this configuration permits Vimeo player iframes while continuing to purify the rest of the generated HTML:
+For example, this configuration permits Vimeo player iframes, including fullscreen playback, while continuing to purify the rest of the generated HTML:
 
 ```php
 <?php

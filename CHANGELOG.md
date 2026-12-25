@@ -38,6 +38,7 @@
 - Fixed shortcodes with content not rendering properly when their last parameter was an unquoted value ending in a slash.
 - Fixed the word “verbatim” being removed from links and other bracketed text that aren’t shortcodes.
 - Fixed the starter audio and video shortcode templates showing their markup when used on the same line as text, and the starter image template breaking the content after it when used with a wrapper and caption.
+- Fixed embedded video players allowed by `purifierConfig` not being able to go fullscreen, by keeping the `allowfullscreen` attribute.
 - Fixed reference tags to another element’s Doxter field breaking the paragraph, list, heading or table around them.
 - Fixed reference tags not resolving when the element was chosen from another site in the element selector.
 - Fixed reference tags for an empty attribute, such as an asset’s alternative text, outputting the element’s URL.

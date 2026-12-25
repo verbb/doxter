@@ -10,13 +10,13 @@ use verbb\doxter\common\parsers\Shortcode;
 use verbb\doxter\common\parsers\Typography;
 use verbb\doxter\common\parsers\ReferenceTag;
 use verbb\doxter\events\DoxterEvent;
+use verbb\doxter\helpers\HtmlPurifier;
 use verbb\doxter\models\Settings;
 
 use Craft;
 use craft\base\Component;
 use craft\helpers\ArrayHelper;
 use craft\helpers\FileHelper;
-use craft\helpers\HtmlPurifier;
 use craft\helpers\StringHelper;
 use craft\helpers\Template;
 use craft\web\View;
