@@ -3,7 +3,7 @@
 return [
   'Code Block Settings' => 'Code Block Settings',
   'Container Snippet' => 'Container Snippet',
-  'Enables native browser spellcheck for this field.' => 'Enables native browser spellcheck for this field.',
+  'Checks spelling with the browser’s own spell checker. This only works in some mobile browsers.' => 'Checks spelling with the browser’s own spell checker. This only works in some mobile browsers.',
   'Default Parsing Settings' => 'Default Parsing Settings',
   'Doxter' => 'Doxter',
   'Enabled Toolbar Icons' => 'Enabled Toolbar Icons',
