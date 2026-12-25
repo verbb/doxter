@@ -53,9 +53,8 @@ class Typography extends BaseParser
     {
         $settings = new Settings();
 
-        // An error in the HTML, such as `R&D;` or a stray closing tag, would otherwise skip typography for the whole source.
-        // After one of these tags, carrying on would lose the rest of the text or show its HTML.
-        $settings->set_ignore_parser_errors(!preg_match('/<\/?(?:html|head|body|title|textarea|plaintext|xmp|noembed|noframes)\b/i', $source));
+        // An error in the HTML, such as `R&D;` or a stray closing tag, would otherwise skip typography for the whole source
+        $settings->set_parser_errors_handler(fn(array $errors): array => $this->_getBlockingErrors($errors, $source));
 
         // This replaces words from a US English list, which are often right as typed in other languages and in names
         $settings->set_smart_diacritics(false);
@@ -75,6 +74,57 @@ class Typography extends BaseParser
         $settings->set_hyphenation_language($this->_getHyphenationLanguage(Craft::$app->language));
 
         return $settings;
+    }
+
+    /**
+     * Returns the errors where carrying on would lose part of the source, so that it's left as it was.
+     */
+    private function _getBlockingErrors(array $errors, string $source): array
+    {
+        // After one of these tags, the rest of the text would be lost or have its HTML shown
+        if (preg_match('/<\/?(?:html|head|body|title|textarea|plaintext|xmp|noembed|noframes)\b/i', $source)) {
+            return $errors;
+        }
+
+        // The parser removes attributes such as `@click`
+        if (preg_grep('/attribute name/', $errors)) {
+            return $errors;
+        }
+
+        // The error is the same for a stray closing tag, and for a tag that a block has closed early
+        $tags = preg_filter('/^.*Could not find closing tag for (\S+)$/s', '$1', $errors);
+
+        return $this->_hasBlockInTag($source, $tags) ? $errors : [];
+    }
+
+    /**
+     * Whether a paragraph has a block inside one of these tags, such as a link around a card. The block ends the paragraph and the link, which leaves the link empty.
+     */
+    private function _hasBlockInTag(string $html, array $tags): bool
+    {
+        $inParagraph = false;
+        $open = [];
+
+        preg_match_all('/<(\/?)([a-z][^\s\/>]*)/i', $html, $matches, PREG_SET_ORDER);
+
+        foreach ($matches as [, $slash, $tag]) {
+            $tag = strtolower($tag);
+
+            if ($tag === 'p' && $slash) {
+                $inParagraph = false;
+            } elseif (!$slash && preg_match('/^(?:address|article|aside|blockquote|canvas|details|dialog|div|dl|fieldset|figcaption|figure|footer|form|h[1-6]|header|hgroup|menu|nav|noscript|ol|output|p|pre|section|summary|table|ul)$/', $tag)) {
+                if ($inParagraph && array_filter($open)) {
+                    return true;
+                }
+
+                $inParagraph = $tag === 'p';
+                $open = [];
+            } elseif ($inParagraph && in_array($tag, $tags, true)) {
+                $open[$tag] = max(0, ($open[$tag] ?? 0) + ($slash ? -1 : 1));
+            }
+        }
+
+        return false;
     }
 
     private function _getHyphenationLanguage(string $language): string
