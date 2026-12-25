@@ -121,6 +121,8 @@ You can combine shortcodes and reference tags to load content for a project-spec
 </div>
 ```
 
+A parameter can’t contain its own quote mark or a `]`. Reference tags are replaced before shortcodes are read, so `alt="{asset:123:alt}"` stops working if someone adds a double quote to the asset’s alternative text. To use an element’s text, pass its ID as the `bio` example does, and load the text in the template.
+
 The `bio` example does not have a bundled starter template. Create the card template in your project and map the `bio` tag to it.
 
 ## Use the Starter Templates
