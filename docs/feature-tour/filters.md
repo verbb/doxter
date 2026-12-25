@@ -58,6 +58,14 @@ If you want to get back exactly what you typed into the editor without modificat
 {{ entry.doxterFieldHandle.raw }}
 ```
 
+Use `raw` to check whether a field has any content as well. The field’s value is an object, which some versions of Craft treat as true even when the field is blank.
+
+```twig
+{% if entry.doxterFieldHandle.raw %}
+    {{ entry.doxterFieldHandle }}
+{% endif %}
+```
+
 ## Typography Filter `doxterTypography`
 
 To process punctuation in an existing string, use the typography filter:
