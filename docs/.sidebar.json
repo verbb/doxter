@@ -29,5 +29,12 @@
         "children": [
             "developers/events"
         ]
+    },
+    {
+        "title": "GraphQL",
+        "collapsable": false,
+        "children": [
+            "graphql/queries"
+        ]
     }
 ]

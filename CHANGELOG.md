@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- Added a `raw` argument to Doxter fields in GraphQL, which returns the Markdown instead of HTML.
+
 ### Changed
 - Improved the performance of templates that use a Doxter field more than once, by rendering its content only once.
 - Now requires `cebe/markdown` `1.2.0+`.

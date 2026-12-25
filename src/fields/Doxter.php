@@ -111,9 +111,21 @@ class Doxter extends Field
         return [
             'name' => $this->handle,
             'type' => Type::string(),
+            'args' => [
+                'raw' => [
+                    'name' => 'raw',
+                    'type' => Type::boolean(),
+                    'defaultValue' => false,
+                    'description' => 'Whether to return the Markdown as it was typed, instead of HTML.',
+                ],
+            ],
             'resolve' => function($source, array $arguments, $context, ResolveInfo $resolveInfo) {
                 $fieldName = Gql::getFieldNameWithAlias($resolveInfo, $source, $context);
                 $value = $source->getFieldValue($fieldName);
+
+                if ($value instanceof DoxterData && ($arguments['raw'] ?? false)) {
+                    $value = $value->getRaw();
+                }
 
                 // GraphiQL runs in the control panel and the user's language, but shares cached results with the API, so always render for the site
                 if ($value instanceof DoxterData) {
