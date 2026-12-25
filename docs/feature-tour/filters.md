@@ -109,4 +109,6 @@ Then pass the file's name, without the `.md` extension, to `doxterFile` in a Twi
 
 `doxterFile` returns each front matter value by its key, along with a `body` key that holds the parsed HTML. The page shows the title from the front matter and the rendered paragraph. You can also write it as a filter, as in `'studio-hours' | doxterFile`, and pass [parsing options](docs:feature-tour/parsing-options) as the second argument, as in `doxterFile('studio-hours', { addHeaderAnchors: false })`.
 
+Put quotes around a date in the front matter, as in `date: '2026-12-24'`. Without them it’s returned as a timestamp for midnight UTC, and Twig’s `date` filter shows the day before in time zones behind UTC.
+
 Use a path such as `guides/setup` to read a file in a subfolder of `_doxter`. When the file doesn't exist, or the path points outside the `_doxter` folder, `doxterFile` returns `null`, so the example above outputs nothing.
