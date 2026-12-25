@@ -108,8 +108,9 @@ class ReferenceTag extends BaseParser
 
                 $elementType = $elementsService->getElementTypeByRefHandle($elementType);
 
+                // Craft uses the fallback here, but this is more likely to be code, such as `{name: user.name || 'Guest'}`
                 if ($elementType === null) {
-                    return $fallback;
+                    return $fullMatch;
                 }
 
                 if (!empty($siteId)) {

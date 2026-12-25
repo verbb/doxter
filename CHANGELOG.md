@@ -44,6 +44,7 @@
 - Fixed reference tags to another element’s Doxter field breaking the paragraph, list, heading or table around them.
 - Fixed reference tags not resolving when the element was chosen from another site in the element selector.
 - Fixed reference tags for an empty attribute, such as an asset’s alternative text, outputting the element’s URL.
+- Fixed code such as `{name: user.name || 'Guest'}` being replaced by the text after `||`. A reference tag’s fallback is no longer used when its element type doesn’t exist.
 - Fixed an error when a system message or other sandboxed template output a Doxter field containing a shortcode, or its table of contents.
 - Fixed an error when using `length`, `is empty` or `default` on a Doxter field on Craft 5.5 and earlier.
 - Fixed the `doxter` filter and function parsing a Doxter field’s content twice and ignoring most options. Options your templates already pass will now apply, including `allowUnsafeHtml`, which turns off purifying for that content.
