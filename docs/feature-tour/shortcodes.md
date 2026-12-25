@@ -125,6 +125,18 @@ A parameter can’t contain its own quote mark or a `]`. Reference tags are repl
 
 The `bio` example does not have a bundled starter template. Create the card template in your project and map the `bio` tag to it.
 
+## Markdown Inside a Shortcode
+
+To let editors use Markdown between a block shortcode’s tags, render the content in the shortcode’s template with Craft’s `md` filter. `parseContent` also renders any shortcodes inside it.
+
+```twig
+<div class="note">
+    {{ shortcode.parseContent|md('gfm') }}
+</div>
+```
+
+The page’s own settings for headings, code blocks and typography are applied to the result afterwards. Don’t use the `doxter` filter here, because those settings would be applied twice, which can move headings to the wrong level and repeat the code block snippet.
+
 ## Use the Starter Templates
 
 Doxter includes starter templates for audio, image and video shortcodes under the package’s `src/templates/_shortcodes` directory. They are examples and are not exposed automatically as site templates. Copy the templates you want to use into `<project>/templates/_doxter/shortcodes`, then add the corresponding mappings to `<project>/config/doxter.php` as shown below.
