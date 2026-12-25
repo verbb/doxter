@@ -95,6 +95,64 @@ class GithubMarkdown extends BaseGithubMarkdown
     }
 
     /**
+     * Accepts `1)` as well as `1.`, but only when the next item has the next number. Otherwise it's often part of a sentence.
+     */
+    protected function identifyOl($line, $lines = [], $current = 0): bool
+    {
+        if (parent::identifyOl($line)) {
+            return true;
+        }
+
+        if (!preg_match('/^( {0,3})(\d+)\)[ \t]/', $line, $first)) {
+            return false;
+        }
+
+        // Lines that are indented further belong to the item
+        for ($next = $current + 1; preg_match('/^(?: {' . (strlen($first[1]) + 2) . '}|\t)\s*\S/', $lines[$next] ?? ''); $next++);
+
+        return preg_match('/^ {0,3}(\d+)\)[ \t]/', $lines[$next] ?? '', $second) && (int)$second[1] === (int)$first[2] + 1;
+    }
+
+    /**
+     * Changes `1)` to `1.` for as long as the numbers follow on, as that's all the library's own list code looks for.
+     */
+    protected function consumeOl($lines, $current): array
+    {
+        if (!preg_match('/^( {0,3})(\d+)\)/', $lines[$current], $first)) {
+            return parent::consumeOl($lines, $current);
+        }
+
+        $number = (int)$first[2];
+
+        // Items indented further than this belong to a nested list, or could be a code sample
+        $indent = '/^( {0,' . (strlen($first[1]) + 1) . '})';
+        $pattern = $indent . '(\d+)\)(?=[ \t])/';
+
+        for ($i = $current; isset($lines[$i]) && (trim($lines[$i]) !== '' || trim($lines[$i + 1] ?? '') !== ''); $i++) {
+            $isItem = preg_match($pattern, $lines[$i], $matches);
+
+            if (!$isItem && !preg_match($indent . '\d+\.[ \t]/', $lines[$i])) {
+                continue;
+            }
+
+            // End the list here, so that every item is shown with the number that was typed
+            if (!$isItem || (int)$matches[2] !== $number++) {
+                $lines = array_slice($lines, 0, $i);
+
+                break;
+            }
+
+            $lines[$i] = preg_replace($pattern, '$1$2.', $lines[$i]);
+        }
+
+        [$block, $end] = parent::consumeOl($lines, $current);
+        $block['bracket'] = true;
+
+        // This is the last line that was used, which the library's code goes one past when it runs out of lines
+        return [$block, min($end, count($lines) - 1)];
+    }
+
+    /**
      * Accepts `>text` as well as `> text`, but only at the start of the content or after a blank line, and not for text such as `>5`, `>$50` and `>=18`.
      */
     protected function identifyQuote($line, $lines = [], $current = 0): bool
@@ -149,7 +207,7 @@ class GithubMarkdown extends BaseGithubMarkdown
         $start = (int)($block['attr']['start'] ?? 1);
         unset($block['attr']['start']);
 
-        if ($start !== 1 && !in_array('list', array_slice($this->context, 1), true)) {
+        if ($start !== 1 && (isset($block['bracket']) || !in_array('list', array_slice($this->context, 1), true))) {
             $block['attr']['start'] = $start;
         }
 

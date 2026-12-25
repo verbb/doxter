@@ -19,6 +19,7 @@
 - Fixed HTML being shown as code after a self-closing tag, such as `<br />` or `<img />`, in content and shortcode templates.
 - Fixed Doxter content of `0` not being output.
 - Fixed numbered lists always starting at 1 instead of the number typed, such as steps with an image or code block between them.
+- Fixed numbered lists typed with a bracket, such as `1)` and `2)` on lines of their own, being shown as one paragraph.
 - Fixed table columns being merged when more than one cell in a row has an asterisk or other formatting marker, such as a footnote marker.
 - Fixed tables not being recognised directly below a line of text, and headings, lists, quotes and code directly below a table being added to it.
 - Fixed links not working when they come straight after text in square brackets, such as `[PDF] [Price list](https://example.com)`.
