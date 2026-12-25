@@ -37,6 +37,19 @@ class Shortcode extends Model
         return $this->getParam($param);
     }
 
+    public function __isset($param): bool
+    {
+        return isset($this->params[$param]) || parent::__isset($param);
+    }
+
+    /**
+     * Twig only reads a property when this says that it exists
+     */
+    public function canGetProperty($name, $checkVars = true, $checkBehaviors = true): bool
+    {
+        return !method_exists($this, $name) || parent::canGetProperty($name, $checkVars, $checkBehaviors);
+    }
+
     /**
      * Returns a parsed shortcode parameter value if found or $default value
      *

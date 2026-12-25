@@ -45,6 +45,7 @@
 - Fixed Markdown links around a shortcode not rendering.
 - Fixed shortcodes with content not rendering properly when their last parameter was an unquoted value ending in a slash.
 - Fixed the word “verbatim” being removed from links and other bracketed text that aren’t shortcodes.
+- Fixed shortcode parameters not being available directly in a shortcode’s Twig template, such as `shortcode.color` for `shortcode.params.color`.
 - Fixed the starter audio and video shortcode templates showing their markup when used on the same line as text, and the starter image template breaking the content after it when used with a wrapper and caption.
 - Fixed embedded video players allowed by `purifierConfig` not being able to go fullscreen, by keeping the `allowfullscreen` attribute.
 - Fixed reference tags to another element’s Doxter field breaking the paragraph, list, heading or table around them.
