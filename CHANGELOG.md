@@ -11,6 +11,7 @@
 - The **Enable Spell Checker** field setting now says that it only works in some mobile browsers.
 - Typography styles no longer turn text such as `24/7` and `1/2` into fractions, or `(c)`, `(r)` and `(tm)` into ©, ® and ™. Type the symbol itself, such as `½` or `©`, if you rely on this.
 - Reference tags in a Doxter field that don’t name a site now use the site of the entry they’re in, and then the current site if there’s nothing to link to there. This fixes links to the wrong language in GraphQL and in templates that output another site’s entries, but can change the language of links in content that’s shared between sites.
+- Updated the frontend build toolchain to Vite 8.3.8.
 
 ### Fixed
 - Fixed text disappearing, or an error being thrown, when typography styles are applied to a very long word, number or web address.
