@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 6.1.0 - 2026-12-28
 
 ### Added
 - Added a `raw` argument to Doxter fields in GraphQL, which returns the Markdown instead of HTML.
